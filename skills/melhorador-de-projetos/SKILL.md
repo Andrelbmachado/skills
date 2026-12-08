@@ -1,0 +1,34 @@
+---
+name: melhorador-de-projetos
+description: Use quando André pedir para melhorar, otimizar, deixar mais realista, mais rápido ou "100%" um projeto, software, render 3D ou linguagem/implementação existente. Ciclo medir → criticar contra lista humana → corrigir → retestar, com decisão de linguagem (Python/Rust) por medição.
+---
+
+# Melhorador de projetos e softwares
+
+## Ciclo (repita até a lista passar inteira)
+1. **Medir o atual.** Tempo, tokens (regra de métricas), qualidade objetiva (testes, PSNR, ruído) e uma nota humana honesta (ex.: "60% realista").
+2. **Criticar pelo olho do usuário, não do computador.** Monte uma lista de sinais concretos de "falso/ruim" para o domínio. Para render 3D, use a seção "Ultra-realismo" da skill `render-3d-obra`. Cada crítica do André vira um item verificável da lista.
+3. **Corrigir pelo maior defeito primeiro.** Um commit por defeito. Diff pequeno, sem reescrever tudo.
+4. **Conferir barato antes do caro.** Exemplos: Solid View antes do Cycles, teste em baixa resolução antes do Full HD, teste unitário antes do e2e. Olhe a imagem ou a saída de verdade. Nunca afirme que está certo sem ver.
+5. **Retestar no alvo real** (ex.: Dell G3 com a GPU) e medir o tempo de novo.
+6. **Registrar a lição** (Experience Reflector): pegadinha comprovada → skill do domínio. Resultado → doc do projeto.
+
+## Trocar de linguagem (Python → Rust/C++)
+Só com medição. Faça um perfil, ache o gargalo e escreva um microbench da mesma rotina nas duas linguagens. Troque somente se o ganho for maior que 2× **e** a rotina pesar mais de 20% do tempo total. Exemplo: no Ultra Blender, o autotune em Rust não ganhou nada, porque o tempo é do Cycles.
+
+## Pipeline "imagem → 3D" (quando o pedido envolver foto de referência)
+Siga `docs/ultra-realismo-imagem-para-3d.md` do Ultra-Blender, nesta ordem:
+1. Silhueta, profundidade, normais e classificação.
+2. Material e luz em JSON.
+3. Blueprint de 5 vistas pelo Codex.
+4. Textura Full HD.
+5. Modelagem com geometry nodes.
+6. Costuras e UV.
+7. PBR completo.
+8. Crítica de luz.
+9. Lista humana.
+
+Baixar modelos ou texturas (Depth Anything, CLIP, Poly Haven) exige OK explícito do André.
+
+## Entrega
+Imagem ou resultado atual, tempo medido, o que mudou (defeito → correção) e o que ainda falta para 100%.
