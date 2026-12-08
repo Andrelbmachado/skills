@@ -54,3 +54,6 @@ PSNR/ruído não medem realismo. Antes de entregar, passe a lista abaixo no rend
 - Conferir Solid View em 3 vistas: principal, close do móvel principal, topo sem teto. Volume (poeira) some no Workbench (`hide_render`).
 - Pegadinha: `bpy.ops.object.transform_apply(scale=True)` também aplica posição e rotação (padrões True). Se for deformar a malha depois, subtraia o centro.
 - Referência: Ultra-Blender `examples/room_ultra.py` e `docs/ultra-realismo-imagem-para-3d.md` (pipeline foto → blueprint → textura → UV → PBR).
+- Luz natural: rode um `CONFERE sol_pela_janela_pct` (raios da janela até o sol, atravessando vidro/volume). 0% = persiana/vidro bloqueando sem erro. Em 08/12 um sinal trocado na inclinação da persiana em Geometry Nodes apagou o sol inteiro.
+- Volume (poeira) só onde há feixe (prisma janela→piso); no cômodo todo mancha as paredes de ruído.
+- Tecido sem UV: nada de Wave Texture em coordenada de objeto (vira anel de madeira em superfície curva); use ruído fino no bump ou trama via UV/bake.
