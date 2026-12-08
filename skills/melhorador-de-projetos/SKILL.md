@@ -32,3 +32,9 @@ Baixar modelos ou texturas (Depth Anything, CLIP, Poly Haven) exige OK explícit
 
 ## Entrega
 Imagem ou resultado atual, tempo medido, o que mudou (defeito → correção) e o que ainda falta para 100%.
+
+## Lições comprovadas (Ultra Blender, 08/12)
+- Textura pelo Codex: `codex exec --skip-git-repo-check --sandbox workspace-write --json "<prompt de albedo seamless, luz plana>"` dentro da pasta de saída. Sem `workspace-write` ele gera em `~/.codex/generated_images/` mas não consegue salvar. ~40 s, ~77 mil tokens de entrada (a maior parte em cache). Registre com `log-metrics.sh`.
+- Ciclo fechado foto × render (comparar a cor média do objeto e corrigir o albedo; com AgX use passo ao quadrado) converge em 2 a 3 voltas.
+- Close-up é obrigatório na crítica: a vista geral escondeu anéis de madeira no tecido e o piso com efeito "cotelê".
+- Toda mudança de luz ou geometria precisa de uma checagem automática que falhe alto (ex.: `CONFERE sol_pela_janela_pct`), porque erro de sinal não gera exceção.
