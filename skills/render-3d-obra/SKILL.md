@@ -61,3 +61,5 @@ PSNR/ruído não medem realismo. Antes de entregar, passe a lista abaixo no rend
 - Exterior pela janela: foto (Codex) como plano emissivo a ~9 m, escala por um objeto de medida conhecida (muro 2,2 m), centrada para onde a câmera olha, laterais espelhadas (PINGPONG), céu médio acima. Sem sombra (`visible_shadow=False`) e fora da checagem do sol. Chão 3D externo com `visible_transmission=False` (o vidro mostra o chão via transmissão, não câmera).
 - Volume mesmo só no feixe precisa de ≥30 min no Dell; a 10 min mancha parede e piso. Padrão: sem poeira.
 - Caixilho metálico (Metallic 1) reflete o chão escuro e vira faixa preta: use alumínio pintado (dielétrico).
+- Poeira com sol baixo (fim de tarde): o prisma do feixe até o piso passa de 7 m, fura a parede e engloba a câmera (quarto inteiro em névoa). Corte o feixe na parede oposta e reduza a densidade com o seno da elevação (12° → ~1/3).
+- Piso de madeira: textura de foto por tábua (deslocamento por tábua), nunca veio procedural de Wave; em vista rasante vira "cotelê".
