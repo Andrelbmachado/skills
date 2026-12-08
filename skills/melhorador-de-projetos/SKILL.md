@@ -46,3 +46,8 @@ Imagem ou resultado atual, tempo medido, o que mudou (defeito → correção) e 
 - Sheen de tecido com textura tingida: a cor do fio é a cor FINAL (tinta × média da textura), não a tinta; a tinta compensa o amarelado da textura e sai rosada nas bordas.
 - Pés escuros com verniz refletem o estúdio e saem cinza: madeira escura sem coat.
 - Heurística que só um caso do teste justifica (ex.: pé em bloco) deve ser limitada a esse tipo, e o teste de regressão de todas as fotos roda a cada mudança (a poltrona virou pé de bloco ao mexer no sofá).
+- Exponha o estúdio ANTES de calibrar cor: renderize um cartão cinza 18% (override de material) e leve a mediana exibida a ~0,46. Sem isso o estúdio estourava em branco e a calibração escondia o erro escurecendo o albedo ~8×.
+- Tinta × textura: divida pela média linear real da textura (medida), não por um valor suposto; com teto de 1 o albedo máximo ficava em 0,2.
+- Calibração que oscila (0,80 ↔ 0,67): expoente do passo por canal, cortado pela metade quando o erro troca de sinal.
+- Codex chamado de script: `codex exec ... < /dev/null`, senão fica parado lendo stdin.
+- Mudança de contrato compartilhado (função usada por cena aprovada e por ferramenta nova): mantenha a conta antiga na cena aprovada e use a nova só na ferramenta, senão a fila de render muda o visual aprovado sem ninguém ver.
