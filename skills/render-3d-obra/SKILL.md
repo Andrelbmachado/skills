@@ -42,3 +42,15 @@ description: Use ao criar, revisar ou renderizar maquete 3D/vídeo de empreendim
 
 ## Checagem automática
 Antes do render, contar plantas dentro de cada polígono de piso (esperado: 0) e colisões de veículo (esperado: "sem colisao"). Imprimir `CONFERE ...` no log e não seguir com valor diferente de zero.
+
+## Ultra-realismo para olho humano (André, 2026-12-08: quarto v1 = "60%")
+PSNR/ruído não medem realismo. Antes de entregar, passe a lista abaixo no render (cada falha volta para a etapa certa):
+- Escala real: tábua 15–20 cm, parede 15–25 cm, rodapé 7–10 cm, assento 42–45 cm, porta 80×210.
+- Todo material com micro-relevo (bump) e rugosidade variável; peças repetidas variam tom/veio por instância (atributo na malha).
+- Toda aresta com bisel 1–5 mm. Nada solto: trilho, cordão, junta, apoio.
+- Material físico nomeado (alumínio, látex fosco, linho, nogueira), nunca "indefinido". Móvel real, nunca cubo/primitivo.
+- Janela: requadro, caixilho, vidro, peitoril, exterior visível (nunca preto/vazio). Vidro fino com `visible_shadow=False`, senão o sol vira cáustica e o cômodo escurece.
+- Câmera 1,4–1,6 m, lente 20–35 mm, DOF leve; AgX contraste médio.
+- Conferir Solid View em 3 vistas: principal, close do móvel principal, topo sem teto. Volume (poeira) some no Workbench (`hide_render`).
+- Pegadinha: `bpy.ops.object.transform_apply(scale=True)` também aplica posição e rotação (padrões True). Se for deformar a malha depois, subtraia o centro.
+- Referência: Ultra-Blender `examples/room_ultra.py` e `docs/ultra-realismo-imagem-para-3d.md` (pipeline foto → blueprint → textura → UV → PBR).
