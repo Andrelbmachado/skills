@@ -38,3 +38,7 @@ Imagem ou resultado atual, tempo medido, o que mudou (defeito → correção) e 
 - Ciclo fechado foto × render (comparar a cor média do objeto e corrigir o albedo; com AgX use passo ao quadrado) converge em 2 a 3 voltas.
 - Close-up é obrigatório na crítica: a vista geral escondeu anéis de madeira no tecido e o piso com efeito "cotelê".
 - Toda mudança de luz ou geometria precisa de uma checagem automática que falhe alto (ex.: `CONFERE sol_pela_janela_pct`), porque erro de sinal não gera exceção.
+- Teste com entrada realista, não só sintética: foto de produto gerada pelo Codex (30–40 s) expôs 5 falhas que a foto renderizada do próprio gerador escondia (sheen branco, verniz azulando a calibração, sombra do chão entrando na silhueta, altura em vista 3/4, pés claros).
+- Calibração de cor: quando um canal chega a zero e o render segue claro naquele canal, o excesso é reflexo neutro (verniz, sheen); reduza coat/sheen em vez de insistir no albedo. Sheen de tecido tem a cor do fio (Sheen Tint).
+- Medidas na silhueta: filtre pixels cinza (saturação < 0,08) antes de contar trechos, senão a sombra no chão vira "corpo" do objeto.
+- Defeito estranho (faixa preta, mancha): ache o objeto com ray_cast da câmera pelo pixel antes de mexer em material.
