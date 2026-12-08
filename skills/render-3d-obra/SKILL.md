@@ -57,3 +57,7 @@ PSNR/ruído não medem realismo. Antes de entregar, passe a lista abaixo no rend
 - Luz natural: rode um `CONFERE sol_pela_janela_pct` (raios da janela até o sol, atravessando vidro/volume). 0% = persiana/vidro bloqueando sem erro. Em 08/12 um sinal trocado na inclinação da persiana em Geometry Nodes apagou o sol inteiro.
 - Volume (poeira) só onde há feixe (prisma janela→piso); no cômodo todo mancha as paredes de ruído.
 - Tecido sem UV: nada de Wave Texture em coordenada de objeto (vira anel de madeira em superfície curva); use ruído fino no bump ou trama via UV/bake.
+- Faces coincidentes (peitoril com topo no mesmo z da parede) saem PRETAS no Cycles. Uma peça assenta sobre a outra, nunca no mesmo plano. Ache a origem com ray_cast pela câmera (pixel → objeto).
+- Exterior pela janela: foto (Codex) como plano emissivo a ~9 m, escala por um objeto de medida conhecida (muro 2,2 m), centrada para onde a câmera olha, laterais espelhadas (PINGPONG), céu médio acima. Sem sombra (`visible_shadow=False`) e fora da checagem do sol. Chão 3D externo com `visible_transmission=False` (o vidro mostra o chão via transmissão, não câmera).
+- Volume mesmo só no feixe precisa de ≥30 min no Dell; a 10 min mancha parede e piso. Padrão: sem poeira.
+- Caixilho metálico (Metallic 1) reflete o chão escuro e vira faixa preta: use alumínio pintado (dielétrico).
