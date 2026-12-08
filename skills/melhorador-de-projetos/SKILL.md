@@ -51,3 +51,8 @@ Imagem ou resultado atual, tempo medido, o que mudou (defeito → correção) e 
 - Calibração que oscila (0,80 ↔ 0,67): expoente do passo por canal, cortado pela metade quando o erro troca de sinal.
 - Codex chamado de script: `codex exec ... < /dev/null`, senão fica parado lendo stdin.
 - Mudança de contrato compartilhado (função usada por cena aprovada e por ferramenta nova): mantenha a conta antiga na cena aprovada e use a nova só na ferramenta, senão a fila de render muda o visual aprovado sem ninguém ver.
+- Classificador (CLIP) só decide quando muito confiante e discorda da heurística: ViT-L/14 ≥ 0,85. O B/32 erra contagem (deu "1 almofada" num sofá de 3) e o L/14 chamou sofá de 2 lugares de poltrona a 0,66. Teste de regressão com um caso que só a rede acerta (poltrona de 1,2 m).
+- `pip install transformers` depois do torch CUDA puxa o torch CPU do PyPI. Reinstale com `--force-reinstall --no-deps --index-url .../cu128` e confira `torch.cuda.is_available()`.
+- Python rodado pelo Remote Control começa na pasta `received`, onde um `inspect.py` sombreava a biblioteca padrão: use `python -I` e `cd` antes.
+- Super-resolução (Real-ESRGAN) serve para madeira e tapete; em trama fina (linho) inventa "folhas". Para textura seamless, repita os blocos em vez de ampliar.
+- Blueprint para IA: medidas, UV e mapas saem da cena (determinístico); a IA só gera aparência. Marque a escala como estimada quando ela vem de uma foto.
