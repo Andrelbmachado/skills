@@ -42,3 +42,7 @@ Imagem ou resultado atual, tempo medido, o que mudou (defeito → correção) e 
 - Calibração de cor: quando um canal chega a zero e o render segue claro naquele canal, o excesso é reflexo neutro (verniz, sheen); reduza coat/sheen em vez de insistir no albedo. Sheen de tecido tem a cor do fio (Sheen Tint).
 - Medidas na silhueta: filtre pixels cinza (saturação < 0,08) antes de contar trechos, senão a sombra no chão vira "corpo" do objeto.
 - Defeito estranho (faixa preta, mancha): ache o objeto com ray_cast da câmera pelo pixel antes de mexer em material.
+- Ângulo da câmera pela foto: varra elevação × azimute com renders de 1 amostra (128 px, alfa), compare máscaras recortadas na própria caixa e BORRADAS (IoU puro é ruído com pés finos). Só aceite câmera alta com pico claro (+0,08 sobre a baixa); cadeira dá nota plana, mesa dá pico. Lente 85 mm (foto de produto); 50 mm abre os pés.
+- Sheen de tecido com textura tingida: a cor do fio é a cor FINAL (tinta × média da textura), não a tinta; a tinta compensa o amarelado da textura e sai rosada nas bordas.
+- Pés escuros com verniz refletem o estúdio e saem cinza: madeira escura sem coat.
+- Heurística que só um caso do teste justifica (ex.: pé em bloco) deve ser limitada a esse tipo, e o teste de regressão de todas as fotos roda a cada mudança (a poltrona virou pé de bloco ao mexer no sofá).
