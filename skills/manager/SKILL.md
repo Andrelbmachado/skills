@@ -34,6 +34,15 @@ Grok is always the manager. It plans, splits, delegates, monitors, verifies and 
 1. Read the **Lessons learned** section at the end of this skill and apply every lesson whose cue matches the new project.
 2. Start with the simplest flow that works: fixed chain, then routing, then parallel, then orchestrator, then evaluator-optimizer loop. Only go up a level when it clearly helps.
 3. Size the effort: 1 agent for simple jobs, 2 to 4 for comparisons, more only for broad research. Multi-agent runs cost far more tokens.
+4. Read the shared memory of André's machines first: Remote Control MCP `memoria_comum` (op=ler) or `ndeskcraft memoria ler`. It is the TXT on AndrePC's desktop (`Memoria-das-IAs.txt`) with CONTEXTO, PRÓXIMAS TAREFAS, EM ANDAMENTO and ÚLTIMAS TAREFAS FEITAS.
+
+### Machines and the night shift (Remote Control 0.99.3+)
+- André's machines (Mac, AndrePC, DellG3, iPhone) talk through the Remote Control bridge, never through GitHub or the cloud. Use its MCP tools: `list_machines`, `ask_remote_agent`, `run_remote`, `send_file`, `add_task`.
+- Work that can wait for the night goes in PRÓXIMAS TAREFAS (`memoria_comum` op=adicionar), one line per task, ending with `@AndrePC` or `@DellG3` to pin a machine. Between 23:00 and 07:00 each PC stays awake and, whenever it is idle, takes the next line and runs it with its own Claude. In the morning each PC writes `Relatorio-noite-<data>-<máquina>.txt` on its desktop and sends the summary to the others.
+- Write night tasks as self-contained briefs (goal, where the files are, where to save the result, definition of done). Split big jobs into several lines so both PCs stay busy.
+- After finishing anything, record it: `memoria_comum` op=feito (text=task, result=one-line summary). Facts the other agents need go in op=nota.
+- Skills: every machine pulls this repo once a day (`sync_skills` / `ndeskcraft skills`). Publishing a skill here reaches all machines the next day, or right away with `sync_skills`.
+- One model and one provider per job (Claude Code on each machine). Don't fan the same task out to several models: it multiplies cost.
 
 ## 1. Delegate the work
 1. Pick an agent per workstream:
