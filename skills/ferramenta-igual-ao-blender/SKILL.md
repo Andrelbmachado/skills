@@ -54,6 +54,8 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - A/B 12 curvas+booleano (retomada do NO-GO do A/B 10, GO 10/12 no escondido NOVO): quando o escondido mostra um tipo de falha que o público não cobre, gere CASOS DE TREINO públicos do mesmo tipo (fora do critério, outras formas) e mande ao construtor; sem referência ele só chuta. Booleano EXACT: limpar a matriz do operando (|x|, |x-1| < 1e-6 viram exatos), dissolver vértice de valência 2 com dobra < ~0,8°, triangular a face original (quad 0-2, n-gono por ear clipping par) e reunir. Curva cíclica: distribuir o ângulo de fechamento do transporte paralelo ao longo do laço.
 
+- A/B 13 Decimate (GO 8/8 no escondido novo): quando o resultado depende da ORDEM interna do Blender (heap, arestas), exporte essa ordem na entrada (me.edges) em vez de deixar o construtor adivinhar por primitiva: um importador real também a teria. Para COLLAPSE o juiz é por tolerância (contagens ±1 %, Hausdorff ≤0,05, média ≤0,005), mas imitar a estrutura do BMesh (sentido v1/v2, ordem das listas de arestas/faces, normal da peça mantida, diagonal beauty em f32) acabou dando saídas exatas. DISSOLVE: o passo de vértices pula quem degeneraria a face.
+
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
 - O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
