@@ -1,6 +1,6 @@
 ---
 name: ferramenta-igual-ao-blender
-description: Use ao recriar em código (Rust/WASM/WGSL/JS) uma ferramenta ou operação do Blender (malha, UV, modificador, denoiser, path tracer, pincéis de escultura, Geometry Nodes) que precisa dar o mesmo resultado e ser mais rápida.
+description: Use ao recriar em código (Rust/WASM/WGSL/JS) uma ferramenta ou operação do Blender (malha, UV, modificador, denoiser, path tracer, pincéis de escultura, Geometry Nodes, compositor) que precisa dar o mesmo resultado e ser mais rápida.
 ---
 
 # Ferramenta igual ao Blender
@@ -39,6 +39,8 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - Geometry Nodes (Opus, 13/12, cego 13/13 em forma): exporte a árvore inteira (props + sockets com identifier + ligações) e a malha avaliada (`to_mesh` do objeto avaliado; sempre terminar em Realize Instances / Points to Vertices). Juiz em dois níveis: exato (índices) e forma (contagens + Hausdorff, ordem livre). Primitivos bit a bit exigem a mesma aritmética float (ângulo somado no cilindro, multiplicado no círculo). Quad dividido 0-2 (1-3 só se côncavo) e n-gono por recorte de orelhas. Casco convexo do Blender = btConvexHullComputer do Bullet em double. Subsurf = patches adaptativos do OpenSubdiv (Gregory, isolamento 3; Apache-2.0). Ruído = kernel do Cycles (Apache-2.0) + lookup3. Booleano exato: winding number; ordem de saída ainda difere.
 - Rodada 1 reprovada no cego é normal: agrupe as falhas por tipo e mande ao construtor só a descrição dos tipos (não os arquivos do cego), para o cego continuar valendo na reavaliação.
+
+- Compositor 5.x (Opus, 13/12, cego 14/14): árvore em `scene.compositing_node_group` (grupo com Group Output), render de cena vazia com `compositor_device='CPU'`; tempo do compositor = render com a árvore − render com passagem direta; meça em 4K (480x270 fica em décimos de ms). Mix no compositor é ShaderNodeMix: ligue as entradas RGBA e use a saída RGBA (outputs[0] é a de float). Exporte `mapping` (curvas) e `color_ramp` à parte: são ponteiros. Modelos achados: Bloom = pirâmide de Jimenez com média de Karis; Fog Glow = PSF fotópica de Spencer 1995 (Low/Medium = média de blocos); Lens Horizontal = R em x+5·disp, B em x−5·disp.
 
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
