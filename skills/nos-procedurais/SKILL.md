@@ -27,3 +27,9 @@ Recalcule a árvore inteira por Dijkstra com o par (distância, índice) como pr
 Se não houver interação entre partículas e as forças dependerem apenas da posição e do tempo, ao saltar para um quadro recalcule só os lotes que ainda podem estar vivos. Preserve a semente de cada quadro de emissão, o limite de idade e a ordem de integração da Simulation Zone. Teste uma sequência com retrocesso e compare os vértices ou as imagens do mesmo quadro.
 
 Para esferas opacas vistas de fora, a calota até a tangente tem abertura angular de `acos(raio / distância_ao_olho)`. Reconstrua as normais da esfera e reúna as calotas em uma malha. Com a câmera fixa, essa construção conserva a silhueta e evita processar a face traseira das esferas. Confronte o resultado com a distribuição de tons do mundo e com o ID pass.
+
+## Contar seções de uma curva
+
+Use os totais de vértices e triângulos para separar o piso e as bordas de um percurso. Em `raycast-minigame` o piso tem um furo, o que iguala os dois totais na triangulação sem centros adicionais. Cada seção quadrada de Curve to Mesh acrescenta quatro vértices e oito triângulos, portanto existem (1.520 − 852) / 4 = 167 seções. Verifique o perfil na vista superior do dossiê. A trajetória parte da direção local X transformada pelo quaternion do taco. O grafo aplica a margem 0,999 à posição absoluta de cada acerto. A guia e a trilha contribuem com sua forma inteira para o ID, mesmo sendo translúcidas na foto.
+
+Quando o emissor é planar e faltam as posições das instâncias, consulte `particulas-em-disco`. Em malhas dispersas com relevo, consulte `ajuste-de-instancias-em-duas-vistas`. Para uma grade, consulte `grade-por-profundidade`. Se o dossiê contém normais e profundidades de vários ângulos, consulte `instancias-por-normais`.
