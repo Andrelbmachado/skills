@@ -1,6 +1,6 @@
 ---
 name: "ultra-skill-manager"
-description: "Use no início de qualquer tarefa do Ultra Blender: classifica a tarefa e chama as skills na ordem certa."
+description: "Use no início de qualquer tarefa do Ultra Blender ou do UltraWeb: classifica a tarefa e chama as skills na ordem certa."
 ---
 
 # Ultra skill manager
