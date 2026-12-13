@@ -1,6 +1,6 @@
 ---
 name: ferramenta-igual-ao-blender
-description: Use ao recriar em código (Rust/WASM/WGSL/JS) uma ferramenta ou operação do Blender (malha, UV, modificador, denoiser) que precisa dar o mesmo resultado e ser mais rápida.
+description: Use ao recriar em código (Rust/WASM/WGSL/JS) uma ferramenta ou operação do Blender (malha, UV, modificador, denoiser, path tracer, pincéis de escultura) que precisa dar o mesmo resultado e ser mais rápida.
 ---
 
 # Ferramenta igual ao Blender
@@ -13,6 +13,11 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 - EXR multicamada do Blender 5.x: cada passe é uma SUBIMAGEM. No OpenImageIO, `read_image(subimagem, mip, ...)`; ler com `read_image(0, ...)` devolve sempre a primeira camada e corrompe albedo/normal. Confira md5 das entradas antes de publicar: arquivos diferentes não podem ter o mesmo hash.
 - Juiz automático: malha = V/F/E iguais + Chamfer <= 1e-4 + Hausdorff <= 1e-3; imagem = SSIM/PSNR na imagem exibida contra referência de muitas amostras, com o OIDN do Blender como linha de base.
 - Já na rodada 1, inclua casos escondidos de generalização: outras malhas, seleções explícitas (índices de face, pares de vértices), outros parâmetros, uma cena de imagem que o implementador não vê. Sem isso os dois modelos fixaram a seleção no código.
+
+- Antes do código, siga a skill fluxo-5-fases: ficha com critério numérico escrito antes do resultado, conjunto escondido, modo sombra e go/no-go registrado.
+- Conjunto escondido NÃO pode estar no gerador do repo: na escultura as malhas "ocultas" estavam no gen_sc.py e o construtor validou nelas. Gere o oculto com um script fora do repo (malhas, vista e parâmetros novos).
+- Operadores interativos do Blender (sculpt.brush_stroke) rodam sem tela só com janela: `xvfb-run -a -s "-screen 0 1280x800x24" blender --gpu-backend opengl --factory-startup --python ...`, timer como gerador (`yield 0.3` entre mudar vista/modo e o traço, senão a matriz da vista fica velha) e `override_location=True` (sem isso o toque usa location (0,0,0) e não move nada). O caminho exec dá 1 toque por amostra e usa o tamanho UNIFICADO da cena (100 px de diâmetro), não o `size` do pincel: grave o que o Blender realmente usou.
+- Path tracer: exporte com `bmesh.ops.triangulate(quad_method='FIXED', ngon_method='EAR_CLIP')` (é a diagonal que o Cycles usa; BEAUTY muda normais de faceta em quads não planos e o seu render perde do Cycles por culpa do exportador). Meça os tempos do Cycles com a máquina livre (3 Blenders juntos inflaram 2–4x). Juiz "mesmo tempo": SSIM no orçamento = tempo do Cycles com 16/64 amostras e `vezes_cycles` pela curva log das amostras; brilho médio da imagem longa contra a ref pega viés.
 
 ## 2. Implementar
 - Leia os arquivos de referência pequenos e o script gerador antes de escrever. Faça tudo de uma vez e rode o juiz cedo; depure só o que falha.
@@ -28,6 +33,9 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - Denoiser, placar final (13/12, mesma CPU, 3 cenas): Astra venceu por pontos (1,5x mais rápida que o Opus e melhor nas 2 cenas públicas), mas ficou abaixo do OIDN na cena escondida (0,99193 x 0,99203) porque trocou as redes auxiliares do OIDN por um pré-filtro feito à mão. O Opus, que usou o pipeline exato do OIDN, passou o OIDN nas 3. Regra: heurística própria no lugar de uma etapa treinada só vale se passar na cena escondida.
 - Pesos de rede embutidos no HTML pesam (+9 MB com o OIDN large); carregar preguiçosamente e avaliar quantização medindo SSIM.
+
+- Pincéis de escultura (Opus, 13/12, 36/36 exatos no cego): normais de vértice não atualizam durante o traço; pincéis Draw/Inflate/Blob acertam o raio na malha ORIGINAL; o raio do raio de mouse é recortado à caixa da malha (que só atualiza do 2º toque); força = força²·pressão na maioria (Grab usa força linear); Layer guarda fator por vértice; Elastic Grab = Kelvinlet regularizado em 3 escalas. Descubra cada regra com um toque isolado e mínimos quadrados, sem ler o código GPL.
+- Path tracer (Opus, 13/12, 2–4x o Cycles no mesmo tempo): NEE+MIS, ReSTIR DI só com mais de 1 emissor (com 1 luz piora), grade espacial de luzes (metade potência global, metade potência/d²), BVH de 4 filhos com SSE, Sobol em tabela. Bugs de viés achados no modo sombra: raio de sombra que para eps antes da amostra deixa vazar a face de trás da luz; triângulo esférico (Arvo) degenera quando o ponto é coplanar à luz (use área).
 
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
