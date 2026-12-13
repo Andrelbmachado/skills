@@ -52,6 +52,8 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - A/B 11 multires/dyntopo (GO, 9/10 escondido): dyntopo não é exato (ordem do BMesh), então o juiz mede nº de vértices ±20 %, aresta média ±15 % e distância ao vértice mais próximo (média ≤0,25 aresta, p95 ≤1). Ponha no escondido uma VISTA GIRADA e uma malha de poucos vértices (cubo): o espelho "no eixo Y do objeto" e "no ponto de saída do raio" empatam na vista frontal da esfera e só se separam aí. Quads do flood: diagonal "beauty". Multires de topo depois de subdividir não é o nível antigo; sobrou como pendência.
 
+- A/B 12 curvas+booleano (retomada do NO-GO do A/B 10, GO 10/12 no escondido NOVO): quando o escondido mostra um tipo de falha que o público não cobre, gere CASOS DE TREINO públicos do mesmo tipo (fora do critério, outras formas) e mande ao construtor; sem referência ele só chuta. Booleano EXACT: limpar a matriz do operando (|x|, |x-1| < 1e-6 viram exatos), dissolver vértice de valência 2 com dobra < ~0,8°, triangular a face original (quad 0-2, n-gono por ear clipping par) e reunir. Curva cíclica: distribuir o ângulo de fechamento do transporte paralelo ao longo do laço.
+
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
 - O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
