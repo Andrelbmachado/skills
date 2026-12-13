@@ -104,6 +104,13 @@ Pontos que custam dinheiro se ignorados:
 
 Modelos prontos de subagentes: veja `subagentes-templates.md` (mesma pasta).
 
+### Planos longos do Ultra Blender (ex.: 48 h de pesquisa de concorrentes)
+- Um bloco por categoria, executado pela mesma sessão em sequência, com lembrete agendado para o próximo bloco. Mais barato que um subagente por bloco, porque o método e os scripts já estão no contexto.
+- Testes pesados (render, compilar) ficam em comandos de shell, não em subagentes: o resultado volta como um JSON curto.
+- Subagente só para catálogo amplo (muitas páginas web por categoria), em `sonnet` + `low`, pedindo de volta só a tabela Ferramenta | Licença | Preço | Link, em até 20 linhas.
+- Agentes nos PCs (claude -p Sonnet, Codex, Gemini) só para o que precisa de Windows/GPU local; nunca disputam a RTX com o plano em execução (trava C:\GPU\EM_USO.txt).
+- Reescrever em Rust o que roda muitas vezes (medições, geometria em massa): cada teste custa menos tokens porque roda em milissegundos e devolve uma linha.
+
 ### Agent teams e sessões paralelas
 - Agent teams usam ~7× mais tokens que uma sessão comum quando teammates rodam em plan mode. Ficam desligados por padrão (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` para ligar).
 - Se usar: times pequenos, teammates em Sonnet, prompts de spawn enxutos, encerrar teammate quando acabar.
