@@ -12,8 +12,9 @@ Skill que chama outras skills. Antes de agir, classifique a tarefa e invoque as 
 | Recriar cena/demo de referência | recriar-cena-por-item → code-modelator → presets por categoria (materiais) |
 | Modelo orgânico (criatura, planta, corpo) | code-modelator (silhueta → esqueleto → inflar → detalhes) → recriar-cena-por-item (medição) |
 | Material / render | presets por categoria (metal, vidro, líquido, madeira, pele, pelos) → medir SSIM numa esfera de teste |
-| Comparar modelos (Opus × GPT/Astra) | mesma tarefa, mesmo ponto de partida, mesmo limite; medir no mesmo navegador; a vencedora vira base |
+| Comparar modelos (Opus × GPT/Astra) | mesma tarefa, mesmo ponto de partida, mesmo limite; medir no mesmo navegador e na mesma máquina; casos escondidos de generalização; a vencedora vira base |
 | Otimizar ferramenta | implementar e medir → portar o laço quente para Rust → medir de novo |
+| Recriar ferramenta/operação do Blender (malha, UV, modificador, denoiser) | ferramenta-igual-ao-blender → comparar modelos (A/B) se for difícil |
 | Vídeo, áudio, SFX, chroma key, recorte por IA | ub-video (UBV + ubv/MCP; nunca bpy de strips nem filtergraph à mão) → medir contra verdade (alfa renderizado, LUFS) |
 | Nós (GN, shader, compositor) | ub-nodes (UBN) |
 

@@ -1,0 +1,37 @@
+---
+name: ferramenta-igual-ao-blender
+description: Use ao recriar em código (Rust/WASM/WGSL/JS) uma ferramenta ou operação do Blender (malha, UV, modificador, denoiser) que precisa dar o mesmo resultado e ser mais rápida.
+---
+
+# Ferramenta igual ao Blender
+
+Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de malha rodada 1 (15/15 os dois), rodada 2 de generalização (Astra 17/17, Opus 16/17) e denoiser (Opus reimplementou o OIDN em Rust e passou o OIDN em SSIM e velocidade). Siga na ordem.
+
+## 1. Referência antes do código
+- Gere as referências no próprio Blender 5.3.1 (`-b --factory-startup --disable-autoexec`) com bmesh.ops, modificadores ou Cycles, gravando entrada, saída e meta.json (contagens, tempo do Blender).
+- Grave coordenadas com precisão float32 completa (`%.9g`, nunca `%.6f`): vários desempates do Blender dependem dos bits (triangulação de polígono regular, dissolve na icosfera).
+- EXR multicamada do Blender 5.x: cada passe é uma SUBIMAGEM. No OpenImageIO, `read_image(subimagem, mip, ...)`; ler com `read_image(0, ...)` devolve sempre a primeira camada e corrompe albedo/normal. Confira md5 das entradas antes de publicar: arquivos diferentes não podem ter o mesmo hash.
+- Juiz automático: malha = V/F/E iguais + Chamfer <= 1e-4 + Hausdorff <= 1e-3; imagem = SSIM/PSNR na imagem exibida contra referência de muitas amostras, com o OIDN do Blender como linha de base.
+- Já na rodada 1, inclua casos escondidos de generalização: outras malhas, seleções explícitas (índices de face, pares de vértices), outros parâmetros, uma cena de imagem que o implementador não vê. Sem isso os dois modelos fixaram a seleção no código.
+
+## 2. Implementar
+- Leia os arquivos de referência pequenos e o script gerador antes de escrever. Faça tudo de uma vez e rode o juiz cedo; depure só o que falha.
+- Critério do Blender lembrado pela metade é a causa nº 1 de erro. Compare escolha a escolha com a referência (qual diagonal em cada quad: teste de dobra 3D antes da regra área/perímetro, empate vai para 1-3) num script Python rápido antes de mexer no Rust.
+- Testes de lado/sinal do Blender são em float32, epsilon 0, normal sem normalizar (bisect).
+- Não declare um empate "impossível de desempatar" antes de tentar a ordem de criação do BMesh derivada do arquivo de entrada: no dissolve_ico o Opus desistiu e a Astra acertou.
+- Normais de camada (solidify): ponderar pelo ângulo do canto, não média simples.
+- Bevel em vértices com mais de 3 arestas: cuidado com a ordem dos segmentos; teste milhares de combinações.
+- Construção geométrica: confira 1–2 vértices da referência num script antes de codar. Pontos a 29,96° em vez de 30° = interpolação linear + projeção, não arco.
+- Proibido calibrar constante olhando a referência. Derive a fórmula e prove num caso fora do teste.
+- Rode uma varredura de validade além do juiz (manifold, orientação, Euler, NaN, área zero): o juiz de distância não vê faces invertidas.
+- Denoiser: reimplementar a rede pública do OIDN (pesos Apache-2.0 de RenderKit/oidn-weights) dá o resultado do Blender bit a bit se processar a imagem de baixo para cima como o Blender. Duas passadas (normal + espelhada) passam o OIDN sem ajuste por cena.
+
+## 3. Medir velocidade de forma justa
+- Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
+- O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
+- Diga quando a velocidade depende da CPU (ex.: AMX bf16 da nuvem não existe nos PCs domésticos).
+- Rust: tabela de arestas em buckets por vértice, nada de alocação no laço de faces, sem clone desnecessário, loads alinhados só em memória alinhada.
+
+## 4. Fechar a rodada
+- Placar, vezes por caso, minutos, tokens, erros de cada lado em uma frase.
+- O vencedor vira base; o outro recebe o adendo com onde errou. Acrescente aqui a regra nova e publique no repo de skills.
