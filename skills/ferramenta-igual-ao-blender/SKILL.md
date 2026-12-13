@@ -1,6 +1,6 @@
 ---
 name: ferramenta-igual-ao-blender
-description: Use ao recriar em código (Rust/WASM/WGSL/JS) uma ferramenta ou operação do Blender (malha, UV, modificador, denoiser, path tracer, pincéis de escultura) que precisa dar o mesmo resultado e ser mais rápida.
+description: Use ao recriar em código (Rust/WASM/WGSL/JS) uma ferramenta ou operação do Blender (malha, UV, modificador, denoiser, path tracer, pincéis de escultura, Geometry Nodes) que precisa dar o mesmo resultado e ser mais rápida.
 ---
 
 # Ferramenta igual ao Blender
@@ -36,6 +36,9 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - Pincéis de escultura (Opus, 13/12, 36/36 exatos no cego): normais de vértice não atualizam durante o traço; pincéis Draw/Inflate/Blob acertam o raio na malha ORIGINAL; o raio do raio de mouse é recortado à caixa da malha (que só atualiza do 2º toque); força = força²·pressão na maioria (Grab usa força linear); Layer guarda fator por vértice; Elastic Grab = Kelvinlet regularizado em 3 escalas. Descubra cada regra com um toque isolado e mínimos quadrados, sem ler o código GPL.
 - Path tracer (Opus, 13/12, 2–4x o Cycles no mesmo tempo): NEE+MIS, ReSTIR DI só com mais de 1 emissor (com 1 luz piora), grade espacial de luzes (metade potência global, metade potência/d²), BVH de 4 filhos com SSE, Sobol em tabela. Bugs de viés achados no modo sombra: raio de sombra que para eps antes da amostra deixa vazar a face de trás da luz; triângulo esférico (Arvo) degenera quando o ponto é coplanar à luz (use área).
+
+- Geometry Nodes (Opus, 13/12, cego 13/13 em forma): exporte a árvore inteira (props + sockets com identifier + ligações) e a malha avaliada (`to_mesh` do objeto avaliado; sempre terminar em Realize Instances / Points to Vertices). Juiz em dois níveis: exato (índices) e forma (contagens + Hausdorff, ordem livre). Primitivos bit a bit exigem a mesma aritmética float (ângulo somado no cilindro, multiplicado no círculo). Quad dividido 0-2 (1-3 só se côncavo) e n-gono por recorte de orelhas. Casco convexo do Blender = btConvexHullComputer do Bullet em double. Subsurf = patches adaptativos do OpenSubdiv (Gregory, isolamento 3; Apache-2.0). Ruído = kernel do Cycles (Apache-2.0) + lookup3. Booleano exato: winding number; ordem de saída ainda difere.
+- Rodada 1 reprovada no cego é normal: agrupe as falhas por tipo e mande ao construtor só a descrição dos tipos (não os arquivos do cego), para o cego continuar valendo na reavaliação.
 
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
