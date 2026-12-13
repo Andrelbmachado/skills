@@ -50,6 +50,8 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - Curvas/booleano/decimate (Opus, 13/12, NO-GO após 3 rodadas, escondido 7/12): curva->malha sai exata (Bézier em f32 por diferenças progressivas, preenchimento 2D por scanline). Booleano EXACT exige predicados exatos (orient3d com fallback de precisão arbitrária) e o operando é levado ao espaço do objeto em float32; sem isso a fusão por tolerância junta vértices que o Blender separa. Decimate COLLAPSE e DISSOLVE dependem da ordem do heap do Blender e não saíram por dedução: num A/B novo, separe-os e gere mais casos simples (poucas arestas) para isolar a ordem. Limite de 3 rodadas por A/B; depois de usar o escondido no hillclimb, qualquer nova tentativa precisa de conjunto escondido novo.
 
+- A/B 11 multires/dyntopo (GO, 9/10 escondido): dyntopo não é exato (ordem do BMesh), então o juiz mede nº de vértices ±20 %, aresta média ±15 % e distância ao vértice mais próximo (média ≤0,25 aresta, p95 ≤1). Ponha no escondido uma VISTA GIRADA e uma malha de poucos vértices (cubo): o espelho "no eixo Y do objeto" e "no ponto de saída do raio" empatam na vista frontal da esfera e só se separam aí. Quads do flood: diagonal "beauty". Multires de topo depois de subdividir não é o nível antigo; sobrou como pendência.
+
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
 - O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
