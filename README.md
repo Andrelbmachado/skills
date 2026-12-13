@@ -241,6 +241,7 @@ Todas as skills (Grok, Claude Code, Codex, Gemini). Para importar: `./sync.sh`. 
 | [reactome-database](skills/reactome-database) | gemini | > |
 | [recriar-cena-por-item](skills/recriar-cena-por-item) | claude | Use ao recriar em código (UltraWeb/Ultra Blender) uma cena de referência do Blender item por item, com meta de IoU por objeto; trata a cena como dado antes de modelar. |
 | [casco-visual-dossier](skills/casco-visual-dossier) | claude | Use ao recriar em código um objeto da cena de referência (pano, roupa, mãos, cama, peças finas) quando o esqueleto/silfit não passa no gate por item; monta o sólido pela interseção das silhuetas ortográficas do dossier. |
+| [nos-procedurais](skills/nos-procedurais) | claude | Recriar demos de Shader e Geometry Nodes com dados parciais de scene.json: sementes de grade, shaders WGSL, referências de simulação e medição em Chromium por software. |
 | [refactor-safely](skills/refactor-safely) | claude | Plan and execute safe refactoring using dependency analysis |
 | [render-deploy](skills/render-deploy) | codex | Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user wants to deploy, host, publish, or set up their applicatio |
 | [requesting-code-review](skills/requesting-code-review) | skill-manager | Use when completing tasks, implementing major features, or before merging to verify work meets requirements |
