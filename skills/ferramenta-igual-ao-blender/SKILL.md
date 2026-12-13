@@ -26,6 +26,9 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 - Rode uma varredura de validade além do juiz (manifold, orientação, Euler, NaN, área zero): o juiz de distância não vê faces invertidas.
 - Denoiser: reimplementar a rede pública do OIDN (pesos Apache-2.0 de RenderKit/oidn-weights) dá o resultado do Blender bit a bit se processar a imagem de baixo para cima como o Blender. Duas passadas (normal + espelhada) passam o OIDN sem ajuste por cena.
 
+- Denoiser, placar final (13/12, mesma CPU, 3 cenas): Astra venceu por pontos (1,5x mais rápida que o Opus e melhor nas 2 cenas públicas), mas ficou abaixo do OIDN na cena escondida (0,99193 x 0,99203) porque trocou as redes auxiliares do OIDN por um pré-filtro feito à mão. O Opus, que usou o pipeline exato do OIDN, passou o OIDN nas 3. Regra: heurística própria no lugar de uma etapa treinada só vale se passar na cena escondida.
+- Pesos de rede embutidos no HTML pesam (+9 MB com o OIDN large); carregar preguiçosamente e avaliar quantização medindo SSIM.
+
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
 - O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
