@@ -15,5 +15,13 @@ Erro que custou 8 itens e 70% do tempo: modelar "no olho" e ajustar por tentativ
 5. **Diagnóstico de item que não passa:** razão de área web/ref ~1 = pose/posição errada; <0,8 ou >1,2 = escala/forma. Use máscara XOR ref×web para ver onde.
 6. **Imagem por último:** luz, world, exposição (compositor) e materiais copiados do scene.json, depois o SSIM — sem derrubar item nenhum.
 
+## Lições de Lone Monk, rodada 2
+
+- `ctx.mesh` usa o nome da malha como chave. Repetir o nome em perfis diferentes fazia o último degrau ou frontão substituir os anteriores. Dê um nome por geometria única e reutilize a referência só nas cópias idênticas. O campo `item` continua sendo o nome do Blender.
+- Ao comparar as máscaras, conte quais IDs ocupam os pixels perdidos. A abertura lateral do parapeito recuperou a estante e a profundidade do passeio recuperou a laje do poço. Consulte a convenção de profundidade e a escala de cada vista no `item.json` do dossiê.
+- Confira o plano de corte inicial da câmera e os objetos que ficam atrás dele. Uma parede invisível para a câmera pode bloquear o sol. Em Lone Monk a falta dessa parede iluminava os livros dentro da galeria.
+- No caso de uma película sobre uma superfície, inspecione a captura em busca de linhas interrompidas. A poça a 0,06 mm da pedra ficou quase invisível por conflito de profundidade no Chromium de software. Uma folga de 1 mm resolveu o problema nesta escala. Confira as duas máscaras no mesmo passe.
+- Registre quais valores do mundo, compositor e texturas estão ausentes. Para calibrar os restantes, meça transições de sombra e medianas de cor por material na referência. Compare a foto estabilizada e repita o ID pass na mesma revisão.
+
 ## Entrega
 `results/<id>_items.json` com gate, minutos, tokens e, para cada item que falta, o motivo em uma frase.
