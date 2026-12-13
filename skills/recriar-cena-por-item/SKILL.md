@@ -23,5 +23,9 @@ Erro que custou 8 itens e 70% do tempo: modelar "no olho" e ajustar por tentativ
 - No caso de uma película sobre uma superfície, inspecione a captura em busca de linhas interrompidas. A poça a 0,06 mm da pedra ficou quase invisível por conflito de profundidade no Chromium de software. Uma folga de 1 mm resolveu o problema nesta escala. Confira as duas máscaras no mesmo passe.
 - Registre quais valores do mundo, compositor e texturas estão ausentes. Para calibrar os restantes, meça transições de sombra e medianas de cor por material na referência. Compare a foto estabilizada e repita o ID pass na mesma revisão.
 
+## Lição da rodada 3 (monstro, Astra 24/24)
+
+- Confira os detalhes visíveis no render e registre a revisão em `shots/<id>/detalhes.md`. O gate pode ficar falso mesmo com todos os itens aprovados se a lista estiver ausente ou incompleta. Se a meta exigir IoU estrito, calcule também interseção dividida pela união das máscaras sem dilatação. Para peças finas, `item_score.py` grava no campo `iou` o F-score com tolerância de 2 px, que pode esconder um deslocamento.
+
 ## Entrega
 `results/<id>_items.json` com gate, minutos, tokens e, para cada item que falta, o motivo em uma frase.
