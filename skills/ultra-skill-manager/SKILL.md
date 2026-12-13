@@ -9,9 +9,13 @@ Skill que chama outras skills. Antes de agir, classifique a tarefa e invoque as 
 | Tarefa | Skills, em ordem |
 |---|---|
 | Recriar cena/demo de referência | recriar-cena-por-item → code-modelator → (materiais) presets por categoria |
-| Geometry Nodes e shaders | recriar-cena-por-item → nos-procedurais → perfis-com-profundidade ou casco-visual-dossier para peças ocultas |
-| Distribuição de instâncias | nos-procedurais → grade-por-profundidade para grades, particulas-em-disco para emissores planos, instancias-por-normais para sólidos repetidos ou ajuste-de-instancias-em-duas-vistas para dispersão no terreno |
-| Vinheta física e abertura da câmera | vinheta-optica-abertura → recriar-cena-por-item para medir o filtro e a cena |
+| Demo com Shader ou Geometry Nodes | recriar-cena-por-item → nos-procedurais → casco-visual-dossier se houver malhas de perfil desconhecido |
+| Barra ou grade de gomos com espalhamento subsuperficial | iluminar-relevos-translucidos |
+| Cacos espalhados, caixas rotacionadas, dossiê parcial | fragmentos-por-planos-de-suporte |
+| Membro articulado com ossos visíveis pelo material | volume-articulado-raio-x |
+| Fratura de sólido por cortes sucessivos com Geometry Nodes | fratura-por-planos |
+| Superfície subdividida com relevo calculado por índice | subdivisao-limite-e-relevo |
+| Tufo de folhas estreitas com perfil de curva | reconstruir-tufos-de-curvas |
 | Modelo orgânico (criatura, planta, corpo) | code-modelator (silhueta → esqueleto → inflar → detalhes) → recriar-cena-por-item (medição) |
 | Material / render | presets por categoria (metal, vidro, líquido, madeira, pele, pelos) → medir SSIM por esfera de teste |
 | Comparar modelos (Opus × GPT/Astra) | mesma tarefa, mesmo ponto de partida, mesmo limite; medir no mesmo navegador; vencedora vira base |
