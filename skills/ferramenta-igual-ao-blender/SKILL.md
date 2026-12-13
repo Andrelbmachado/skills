@@ -48,6 +48,8 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - Deformadores e rig (Opus, 13/12, escondido 15/16, ~20x): exporte a `matrix_world` só DEPOIS de `view_layer.update()` (mudar loc/rot/esc não atualiza a matriz na hora; o construtor teve de refazê-la). Para skinning use pesos definidos por fórmula no gerador e grave-os na entrada. Achados: Lattice prende vizinhos na borda da grade; Simple Deform divide o fator pelo intervalo dos limites; IK legado fica exato limitando o erro do alvo a extensão/(2·ossos); pesos automáticos = Laplaciano cotangente por área, quads cortados na diagonal 0–2, só faces da frente bloqueiam visibilidade, corte <0,025 e rampa 2·(w−0,025) até 0,05.
 
+- Curvas/booleano/decimate (Opus, 13/12, NO-GO após 3 rodadas, escondido 7/12): curva->malha sai exata (Bézier em f32 por diferenças progressivas, preenchimento 2D por scanline). Booleano EXACT exige predicados exatos (orient3d com fallback de precisão arbitrária) e o operando é levado ao espaço do objeto em float32; sem isso a fusão por tolerância junta vértices que o Blender separa. Decimate COLLAPSE e DISSOLVE dependem da ordem do heap do Blender e não saíram por dedução: num A/B novo, separe-os e gere mais casos simples (poucas arestas) para isolar a ordem. Limite de 3 rodadas por A/B; depois de usar o escondido no hillclimb, qualquer nova tentativa precisa de conjunto escondido novo.
+
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
 - O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
