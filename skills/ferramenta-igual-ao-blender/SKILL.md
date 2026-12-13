@@ -42,6 +42,8 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - Compositor 5.x (Opus, 13/12, cego 14/14): árvore em `scene.compositing_node_group` (grupo com Group Output), render de cena vazia com `compositor_device='CPU'`; tempo do compositor = render com a árvore − render com passagem direta; meça em 4K (480x270 fica em décimos de ms). Mix no compositor é ShaderNodeMix: ligue as entradas RGBA e use a saída RGBA (outputs[0] é a de float). Exporte `mapping` (curvas) e `color_ramp` à parte: são ponteiros. Modelos achados: Bloom = pirâmide de Jimenez com média de Karis; Fog Glow = PSF fotópica de Spencer 1995 (Low/Medium = média de blocos); Lens Horizontal = R em x+5·disp, B em x−5·disp.
 
+- Seleção/Edit Mode (Opus, 13/12, escondido 19/19, 18 exatos, ~40 min): grave cada caso como JSON com a entrada na ordem do BMesh, seleção inicial, histórico de seleção e elemento ativo; compare a seleção por índice quando a topologia não muda e por coordenada quando muda. Operadores que precisam de histórico (select_axis, merge FIRST/LAST, shortest_path) falham sem `bm.select_history`. Ordem de índice depois de operações destrutivas = simular a reutilização de slots livres do BMesh. select_random do Blender é reproduzível (gerador + embaralhamento). Escolha limiares que não selecionem quase tudo (FACE_AREA 0,2 no macaco = 498/500 faces: caso inútil) e confira que nenhum caso é identidade antes de publicar.
+
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
 - O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
