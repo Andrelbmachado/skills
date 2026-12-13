@@ -111,6 +111,7 @@ Todas as skills (Grok, Claude Code, Codex, Gemini). Para importar: `./sync.sh`. 
 | [firebase-remote-config-basics](skills/firebase-remote-config-basics) | gemini | >- |
 | [firebase-security-rules-auditor](skills/firebase-security-rules-auditor) | gemini | >- |
 | [firestore-rules-creation](skills/firestore-rules-creation) | gemini | >- |
+| [fluxo-5-fases](skills/fluxo-5-fases) | claude | Use antes de começar qualquer ferramenta, agente ou item novo do Ultra Blender/UltraWeb/Toaster: priorizar na matriz, escrever o critério numérico antes, hillclimb com evals, modo sombra, go/no-go registrado e dono. |
 | [foldseek-structural-search](skills/foldseek-structural-search) | gemini | > |
 | [frontend-design](skills/frontend-design) | skill-manager | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defau |
 | [frontend-skill](skills/frontend-skill) | codex | Use when the task asks for a visually strong landing page, website, app, prototype, demo, or game UI. This skill enforces restrained composition, image-led hierarchy, cohesive content structure, and t |
