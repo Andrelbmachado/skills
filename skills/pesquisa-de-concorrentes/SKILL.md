@@ -40,6 +40,13 @@ Objetivo: para cada categoria (cabelo, vegetação, materiais, retopologia/UV, e
 - Objeto Curves: `update_tag()` (não existe `update()`).
 - Corte por câmera tira sombras de objetos fora da tela: cortar por volume que inclua a direção da luz.
 - Código C++ escrito para MSVC pode precisar de `-include utility -include climits -include cstdint` no g++.
+- Antes de comparar, teste se a ferramenta roda SEM interface (headless): Ucupaint e `sculpt.brush_stroke` exigem janela, e isso já é uma oportunidade (o UB faz por linha de comando).
+- Automáticos do Blender falham em silêncio (QuadriFlow recusa malha não manifold; Bone Heat deixa 100% sem peso com só um aviso): sempre medir "quantos falharam", não só o tempo.
+- Rigify no 5.3: `addon_enable('rigify')` antes de `armature_human_metarig_add`. Add-ons antigos que usam `bgl` (removido no 4.0) quebram, ex.: archipack.
+- pyluxcore: importar numpy ANTES (senão `free(): invalid pointer`). Mitsuba exige PLY triangulado. Mundo do Cycles 5.x vem cinza: Strength 0 para comparar motores.
+- Fotogrametria sintética: render escuro/AgX dá poucos pontos SIFT; usar sol + transformação Standard.
+- IfcOpenShell 0.9: `ifcopenshell.api.<modulo>.<funcao>(f, ...)` (sem `api.run`); o pacote do venv Python 3.13 carrega dentro do Blender 5.3.
+- Entrega no AndrePC: se ~/Downloads do Mac travar, usar git push no branch + `git archive` no AndrePC.
 
 ## Saída esperada
 
