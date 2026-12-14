@@ -58,6 +58,8 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - A/B 14 Knife Project/Bisect (GO 9/10 + cego extra 5/5): knife_project precisa de xvfb, cortador só de arestas selecionado DEPOIS de entrar no Edit Mode do alvo (senão entra junto e dá "No other selected objects"), e o cortador no plano z=0 quando a vista é girada. NUNCA cite parâmetros (centro, raio) de um caso escondido no brief do hillclimb, só o tipo; e não deixe o construtor ver a pasta de saídas do escondido. Se vazou, rode um cego EXTRA novo antes do GO.
 
+- Duelo Opus x GPT-6.3 Astra (14/12, 11 A/B, mesmos escondidos): Astra venceu 7 (decimate, curvas+bool, multires, path tracer, escultura, GN, seleção), quase sempre 3-50x mais rápida; Opus venceu 4 (faca, compositor, GP, deformadores). ADENDO À ASTRA: ela otimiza para o público; casos escondidos sem exemplo (filtro novo, outro eixo, contorno aberto, perspectiva na escultura) caem. Peça cobertura de TODOS os valores de enum da API e de eixos/modos, não só os do ref. ADENDO AO OPUS: medir e otimizar velocidade antes de entregar (SIMD, sem alocação no laço, adjacência reaproveitada). Ao comparar velocidade, rodar os dois no MESMO cronômetro (nativo x nativo, sem E/S).
+
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
 - O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
