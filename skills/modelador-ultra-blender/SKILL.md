@@ -35,6 +35,14 @@ Técnicas de estúdio de jogo, padrão em toda cena do Ultra Blender:
 - Árvore rápida: Sapling (`curve.tree_add(do_update=True, showLeaves=True, bevel=True)`), converter tronco em malha e juntar com as folhas: 0,15 s, ~28 mil triângulos.
 - Espalhamento nativo empata com o OpenScatter (~622 mil instâncias em 1,3 s); máscaras de inclinação/altura/curva e camadas que se repelem são as ideias a copiar.
 
+## Comandos ub prontos (Rust, PR 11 do Ultra-Blender)
+Prefira estes ao operador equivalente do Blender. Cada um tem uma ponte em `tools/`, e as malhas vão em .ubm binário.
+- `ub pesos` (`tools/ub_pesos.py`): pesos de pele. Funciona onde o Bone Heat deixa 100% sem peso.
+- `ub retopo`: Instant Meshes (`--faces` = contagem final) + UV em Rust (uvunwrap), 27x mais rápido que o xatlas.
+- `ub espalhar` (`tools/ub_espalhar.py`): corte por câmera, "só sombra" (árvore fora do quadro cuja sombra entra), LOD acima de 40 m e capim afinado (`--afinar`), nunca cortado. Não use Decimate em galho fino: ele encolhe a árvore.
+- `ub esculpir` (`tools/ub_esculpir.py`): pincéis por script que viram Shape Key, já que `sculpt.brush_stroke` não roda headless.
+- `ub ifc`: inventário de IFC antes de importar, 10x mais rápido que o IfcOpenShell.
+
 ## Medir sempre
 
 Tempo de avaliação (`evaluated_depsgraph_get().update()`), contagem por `dg.object_instances`, RAM pico (`resource.getrusage(...).ru_maxrss`), render Cycles CPU fixo para comparar. Guardar JSON + PNG lado a lado.
