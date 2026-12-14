@@ -56,6 +56,8 @@ Nasceu dos A/B de 12–13/12 no UltraWeb (Opus 5.5 x GPT 6.3 Astra): edição de
 
 - A/B 13 Decimate (GO 8/8 no escondido novo): quando o resultado depende da ORDEM interna do Blender (heap, arestas), exporte essa ordem na entrada (me.edges) em vez de deixar o construtor adivinhar por primitiva: um importador real também a teria. Para COLLAPSE o juiz é por tolerância (contagens ±1 %, Hausdorff ≤0,05, média ≤0,005), mas imitar a estrutura do BMesh (sentido v1/v2, ordem das listas de arestas/faces, normal da peça mantida, diagonal beauty em f32) acabou dando saídas exatas. DISSOLVE: o passo de vértices pula quem degeneraria a face.
 
+- A/B 14 Knife Project/Bisect (GO 9/10 + cego extra 5/5): knife_project precisa de xvfb, cortador só de arestas selecionado DEPOIS de entrar no Edit Mode do alvo (senão entra junto e dá "No other selected objects"), e o cortador no plano z=0 quando a vista é girada. NUNCA cite parâmetros (centro, raio) de um caso escondido no brief do hillclimb, só o tipo; e não deixe o construtor ver a pasta de saídas do escondido. Se vazou, rode um cego EXTRA novo antes do GO.
+
 ## 3. Medir velocidade de forma justa
 - Mesma máquina, melhor de N, sem E/S. A VM varia ~30%: diferença menor é empate.
 - O tempo do bmesh.ops inclui a chamada Python (alguns µs): em malhas minúsculas o "vezes" fica inflado. Meça também 100k+ faces.
