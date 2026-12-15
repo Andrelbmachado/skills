@@ -33,6 +33,10 @@ Objetivo: para cada categoria (cabelo, vegetação, materiais, retopologia/UV, e
 6. **Entregar**: seção nova no doc do plano, arquivos em `/mnt/project-files/ultra-blender/addons-concorrentes/<categoria>/` e no AndrePC em `E:\UBConcorrentes\<categoria>` (zip -> Mac ~/Downloads/ub-transfer -> `ndeskcraft sendfile AndrePC <caminho absoluto> 'E:\...zip'` -> Expand-Archive via `powershell -NoProfile -EncodedCommand <base64 UTF-16LE>` -> apagar no Mac). Atualizar a memória do projeto (concorrentes.md) e agendar o próximo bloco.
 
 ## Armadilhas já encontradas (Blender 5.3)
+- Lista vinda de Instagram/post: espere que só ~1/4 tenha código aberto (rodada 2: 12 de 44). Muitos são produtos da própria conta. Busque o equivalente aberto (blender-addons no GitHub, que espelha os add-ons que viraram extensão) e diga claramente quando o testado é um substituto.
+- extensions.blender.org, Gumroad, Superhive e ArtStation ficam bloqueados por curl no proxy; o WebFetch às vezes lê só a página.
+- Ao comparar com o concorrente, use o mesmo modo de entrada (ex.: Cell Fracture VERT_OWN e partículas dão tempos 200x diferentes) e teste os casos difíceis do seu próprio comando (sementes coladas na casca), não só o caso fácil.
+- Revisão do gerente: rode de novo o número principal de cada subagente antes de publicar.
 
 - Entrada de modificador de nós: `getattr(mod.properties.inputs, identifier).value = v`. O jeito antigo `mod['Socket_N'] = v` dá TypeError: muitos add-ons quebram por isso (ex.: OpenScatter).
 - Soquetes indisponíveis não são achados por nome: setar por `identifier`.
