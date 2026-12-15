@@ -40,3 +40,5 @@ save/restore project context	context-manager
 token / model cost budget	cost-optimizer
 test against acceptance criteria	quality-assurance
 architecture governance / approvals / charter	project-architect (policy in reference/)
+AI guide files in a repo (AGENTS/CONSTRAINTS/ARCHITECTURE/DECISIONS/HANDOVER/DEPENDENCIES/MODELS/MENTAL-MODEL/CHECKLIST)	guias-ia-repo
+start or end of any session in a repo with AGENTS.md/HANDOVER.md (handover, decisions, constraints)	guias-ia-rotina
