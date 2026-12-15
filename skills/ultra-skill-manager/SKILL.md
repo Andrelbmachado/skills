@@ -8,15 +8,50 @@ Skill que chama outras skills. Antes de agir, classifique a tarefa e invoque as 
 
 | Tarefa | Skills, em ordem |
 |---|---|
+| Recriar ou reparar cena/demo com o Opus | metodo-astra-para-opus → recriar-cena-por-item → (técnica do tipo de item, abaixo) |
 | Recriar cena/demo de referência | recriar-cena-por-item → code-modelator → (materiais) presets por categoria |
 | Demo com Shader ou Geometry Nodes | recriar-cena-por-item → nos-procedurais → casco-visual-dossier se houver malhas de perfil desconhecido |
-| Barra ou grade de gomos com espalhamento subsuperficial | iluminar-relevos-translucidos |
-| Cacos espalhados, caixas rotacionadas, dossiê parcial | fragmentos-por-planos-de-suporte |
-| Membro articulado com ossos visíveis pelo material | volume-articulado-raio-x |
-| Fratura de sólido por cortes sucessivos com Geometry Nodes | fratura-por-planos |
-| Superfície subdividida com relevo calculado por índice | subdivisao-limite-e-relevo |
-| Tufo de folhas estreitas com perfil de curva | reconstruir-tufos-de-curvas |
+| Cubos e esferas distribuídos sobre um perfil ou volume | recriar-cena-por-item → nos-procedurais → instancias-por-normais |
+| Point Instance em curvas ou em grades do Blender 2.93 | recriar-cena-por-item → nos-procedurais → instancias-em-curva ou instancias-grade-legada |
+| Ondas e gotas em uma grade | recriar-cena-por-item → perfis-com-profundidade → eixo-medial-e-relevo |
+| Faixas separadas com deslocamento pela normal | recriar-cena-por-item → perfis-com-profundidade → faixas-por-paralaxe |
+| Correntes e sombras de arame | recriar-cena-por-item → elos-e-sombras |
+| Muitas peças da mesma cor em um grupo do dossiê | casco-visual-dossier → segmentar-grupos-por-caixas |
+| Objetos em contato com materiais distintos em um grupo | casco-visual-dossier → segmentar-volumes-por-material |
+| Instâncias parcialmente submersas em um recipiente | perfis-com-profundidade → instancias-sobre-liquidos |
+| Luz em conjuntos de instâncias sobrepostas | nos-procedurais → luz-local-de-instancias |
+| Grease Pencil sobre edifícios e veículos | recriar-cena-por-item → tracos-gp-sobre-volumes |
+| Grease Pencil sobre partes articuladas | recriar-cena-por-item → tracos-em-planos-articulados |
+| Tecido inflado ou almofada sem vista inferior | perfis-com-profundidade → volume-de-espessura-quadratica |
 | Modelo orgânico (criatura, planta, corpo) | code-modelator (silhueta → esqueleto → inflar → detalhes) → recriar-cena-por-item (medição) |
+| Objeto bilateral sem vistas ortográficas | recriar-cena-por-item → secoes-por-tangencia |
+| Displace em grade com Sky Texture e sombras rasantes | recriar-cena-por-item → perfis-com-profundidade → sol-rasante-no-relevo |
+| Bordado e ilha UV com arestas tubulares | recriar-cena-por-item → nos-procedurais → reticula-uv-por-perfis |
+| Fagulhas de plasma, vidro ou tecido em simulação | recriar-cena-por-item → perfis-com-profundidade → fagulhas-por-inercia |
+| Gramado com Point Instance em relevo | recriar-cena-por-item → nos-procedurais → ajuste-de-instancias-em-duas-vistas → tufos-em-terreno |
+| Pelagem sem curvas-guia no dossiê | recriar-cena-por-item → nos-procedurais → mechas-por-cristas |
+| Peças em repouso e esculpidas com textos pequenos | recriar-cena-por-item → perfis-com-profundidade → tecidos-e-letreiros |
+| Esculturas e faixas grossas sobrepostas com seis vistas | recriar-cena-por-item → perfis-com-profundidade → secoes-por-fusao-ortografica |
+| Lona delgada com planta esparsa | recriar-cena-por-item → perfis-com-profundidade → lona-por-quatro-bordas |
+| Fios de cabelo sem guias no dossiê | recriar-cena-por-item → perfis-com-profundidade → fios-por-estereo |
+| Árvore sem folhas e fagulhas em duas vistas | recriar-cena-por-item → perfis-com-profundidade → galhos-por-eixo-e-paralaxe |
+| Olhos ou lentes inclinadas junto ao suporte | recriar-cena-por-item → perfis-com-profundidade → lentes-por-tangencia |
+| Penteados com bustos instanciados e letras no plano | recriar-cena-por-item → nos-procedurais → perfis-com-profundidade → penteados-por-secoes |
+| Chapas agrupadas com encaixes e oclusões | recriar-cena-por-item → casco-visual-dossier → perfis-com-profundidade → chapas-por-secao-e-visibilidade |
+| Vale com vegetação sobre uma grade e câmera presa a um osso | recriar-cena-por-item → perfis-com-profundidade → tufos-em-terreno → grade-por-inversao-baricentrica |
+| Folíolos repetidos e galhos com oclusões | recriar-cena-por-item → perfis-com-profundidade → folhagem-por-copias |
+| Pedras e montanhas instanciadas junto ao solo | recriar-cena-por-item → perfis-com-profundidade → segmentar-grupos-por-caixas → relevo-por-contatos |
+| Nuvem 4D sem atributos de pontos no dossiê | recriar-cena-por-item → nos-procedurais → splats-por-paralaxe |
+| Interior com estantes, almofadas e esquadrias | recriar-cena-por-item → perfis-com-profundidade → marcenaria-por-secoes |
+| Peças de muitas escalas em dossiês agrupados e parcialmente oclusos | recriar-cena-por-item → casco-visual-dossier → perfis-com-profundidade → casco-por-oclusao |
+| Arquipélago com água rasa sob um plano de névoa | recriar-cena-por-item → casco-visual-dossier → perfis-com-profundidade → pigmentos-e-bancos-de-areia |
+| Almofadas e armações em contato com estofados | recriar-cena-por-item → casco-por-oclusao → encaixes-de-estofados |
+| Aquarela em suportes translúcidos e traços no passe de IDs | recriar-cena-por-item → tracos-gp-sobre-volumes → perfis-com-profundidade → aquarela-gp-por-paralaxe |
+| Folhagem suspensa com emissores sem posições individuais | recriar-cena-por-item → nos-procedurais → perfis-com-profundidade → foliolos-por-esferas-mediais |
+| Ramos e ferragens entre sólidos opacos em dois enquadramentos | recriar-cena-por-item → casco-por-oclusao → secoes-com-oclusores |
+| Folhas e pétalas em trepadeiras e emissores elipsoidais | recriar-cena-por-item → nos-procedurais → perfis-com-profundidade → trepadeiras-por-paralaxe |
+| Módulos de pedras repetidos sobre a rua | recriar-cena-por-item → perfis-com-profundidade → relevo-por-contatos → calcamento-por-copias |
+| Rodas com raios finos que se cruzam | recriar-cena-por-item → perfis-com-profundidade → raios-cruzados-por-consenso |
 | Material / render | presets por categoria (metal, vidro, líquido, madeira, pele, pelos) → medir SSIM por esfera de teste |
 | Comparar modelos (Opus × GPT/Astra) | mesma tarefa, mesmo ponto de partida, mesmo limite; medir no mesmo navegador; vencedora vira base |
 | Otimizar ferramenta | implementar e medir → portar o laço quente para Rust → medir de novo |

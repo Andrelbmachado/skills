@@ -373,3 +373,4 @@ Todas as skills (Grok, Claude Code, Codex, Gemini). Para importar: `./sync.sh`. 
 | [writing-plans](skills/writing-plans) | skill-manager | Use when you have a spec or requirements for a multi-step task, before touching code |
 | [xcode-project-setup](skills/xcode-project-setup) | gemini | Safely modifies Xcode projects (.pbxproj) to add Swift Packages and link files. Use this skill whenever an iOS project needs dependencies installed (e.g. Firebase, Alamofire). |
 | [xlsx](skills/xlsx) | claude | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e. |
+| [metodo-astra-para-opus](skills/metodo-astra-para-opus) | claude | Use antes de recriar ou reparar uma cena de demo do Blender com o Opus; resume o que o GPT-6.3 Astra faz de diferente e transforma em passos obrigatórios. |
