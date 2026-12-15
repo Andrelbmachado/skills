@@ -345,3 +345,9 @@ Todas as skills (Grok, Claude Code, Codex, Gemini). Para importar: `./sync.sh`. 
 | [marcenaria-por-secoes](skills/marcenaria-por-secoes) | astra | Reconstruir uma sala com móveis agrupados no dossiê, vãos em paredes, estantes abertas, livros e estofados sobre pedestais finos. |
 | [relevo-por-contatos](skills/relevo-por-contatos) | astra | Reconstruir terreno com serras repetidas em escalas diferentes, pedras parcialmente enterradas e rodas apoiadas no solo, quando a planta do dossiê não resolve os contatos. |
 | [splats-por-paralaxe](skills/splats-por-paralaxe) | astra | Aproximar um palco e uma nuvem animada quando o dump contém os nós de splatting e a trajetória da câmera, mas omite os pontos e seus atributos. |
+| [contatos-por-subdivisao](skills/contatos-por-subdivisao) | astra | Separe regiões de um sólido compartilhado quando os IDs de pelo, pele, tecido ou sombra se entrelaçam em duas vistas e a profundidade do dossiê pertence ao conjunto. |
+| [copas-entrelacadas](skills/copas-entrelacadas) | astra | Separar copas de árvores, troncos e tufos em contato com profundidades ortográficas agrupadas e duas vistas de IDs. |
+| [gelo-em-nevoa](skills/gelo-em-nevoa) | astra | Reconstrua sólidos de gelo com instâncias sem malha, volumes e trilhas semitransparentes que se tornam opacas no passe de IDs. |
+| [pelagem-por-oclusao](skills/pelagem-por-oclusao) | astra | Ajustar mechas densas de várias famílias sobre uma pele reconstruída quando o dossiê não contém as curvas e há dois passes de IDs calibrados. |
+| [pigmentos-sobre-volumes](skills/pigmentos-sobre-volumes) | astra | Recriar objetos pintados por Geometry Nodes que levam IDs diferentes em cada família de pinceladas e aparecem por trás de materiais translúcidos. |
+| [volumes-em-contato](skills/volumes-em-contato) | astra | Separe sólidos de materiais encostados, como casaco, franja e rosto, quando o dossiê traz profundidades do conjunto e há dois passes de IDs calibrados. |
