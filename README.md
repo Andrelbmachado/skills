@@ -212,6 +212,8 @@ Todas as skills (Grok, Claude Code, Codex, Gemini). Para importar: `./sync.sh`. 
 | [gsd-workspace](skills/gsd-workspace) | claude | Manage GSD workspaces — create, list, or remove isolated workspace environments |
 | [gsd-workstreams](skills/gsd-workstreams) | claude | Manage parallel workstreams — list, create, switch, status, progress, complete, and resume |
 | [gtex-database](skills/gtex-database) | gemini | > |
+| [guias-ia-repo](skills/guias-ia-repo) | claude | Use ao criar, revisar ou consertar os arquivos-guia para IA na raiz de um repositório (AGENTS, CONSTRAINTS, ARCHITECTURE, DECISIONS, HANDOVER, DEPENDENCIES, MODELS, MENTAL-MODEL, CHECKLIST). |
+| [guias-ia-rotina](skills/guias-ia-rotina) | claude | Use no início e no fim de toda sessão num repo com AGENTS.md/HANDOVER.md: ler limites e passagem de turno antes; HANDOVER, DECISIONS e lições depois. |
 | [harness2-workflow](skills/harness2-workflow) | claude, grok | >- |
 | [human-protein-atlas-database](skills/human-protein-atlas-database) | gemini | > |
 | [iluminar-relevos-translucidos](skills/iluminar-relevos-translucidos) | claude | Aproximar sombras locais, brilho e transmissão em superfícies com relevo periódico e espalhamento subsuperficial no Chromium por software. |
