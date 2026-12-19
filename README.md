@@ -204,6 +204,7 @@ Todas as skills (Grok, Claude Code, Codex, Gemini). Para importar: `./sync.sh`. 
 | [gsd-thread](skills/gsd-thread) | claude | Manage persistent context threads for cross-session work |
 | [gsd-ui-phase](skills/gsd-ui-phase) | claude | Generate UI design contract (UI-SPEC.md) for frontend phases |
 | [gsd-ui-review](skills/gsd-ui-review) | claude | Retroactive 6-pillar visual audit of implemented frontend code |
+| [forja-detalhe-anatomico](skills/forja-detalhe-anatomico) | claude | Use ao refinar detalhe anatômico de um corpo humano gerado por código (unhas, dedos, poros, olho, pelos) e conferir no render Cycles; mede antes de mexer no visual e depura atributos por emissão. |
 | [gsd-ultraplan-phase](skills/gsd-ultraplan-phase) | claude | [BETA] Offload plan phase to Claude Code's ultraplan cloud; review in browser and import back. |
 | [gsd-undo](skills/gsd-undo) | claude | Safe git revert. Roll back phase or plan commits using the phase manifest with dependency checks. |
 | [gsd-update](skills/gsd-update) | claude | Update GSD to latest version with changelog display |
