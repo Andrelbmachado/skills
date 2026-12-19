@@ -1,0 +1,31 @@
+{
+  "claude": "C:\\Users\\andre\\.local\\bin\\claude.exe",
+  "metrics_csv": "C:\\Users\\andre\\metrics\\metrics.csv",
+  "tz_offset_h": -3,
+  "daily_budget_usd": 40,
+  "task_budget_usd": 4,
+  "task_timeout_min": 45,
+  "eval_timeout_min": 15,
+  "gate_timeout_min": 20,
+  "heartbeat_s": 30,
+  "max_repairs": 2,
+  "retries": 4,
+  "permission_mode": "auto",
+  "skills_top_k": 4,
+  "projects": {
+    "ultra-blender": { "dir": "C:\\CAMINHO\\Ultra Blender", "priority": 1, "commit": true },
+    "ultra-web": { "dir": "C:\\CAMINHO\\Ultra Web", "priority": 2, "commit": true }
+  },
+  "routes": [
+    { "tipo": "planejar", "dificuldade": "", "model": "opus", "effort": "medium" },
+    { "tipo": "mecanico", "dificuldade": "", "model": "haiku", "effort": "low" },
+    { "tipo": "testar", "dificuldade": "", "model": "haiku", "effort": "low" },
+    { "tipo": "construir", "dificuldade": "baixa", "model": "sonnet", "effort": "low" },
+    { "tipo": "construir", "dificuldade": "media", "model": "sonnet", "effort": "medium" },
+    { "tipo": "construir", "dificuldade": "alta", "model": "opus", "effort": "high" },
+    { "tipo": "bug", "dificuldade": "", "model": "sonnet", "effort": "high" },
+    { "tipo": "", "dificuldade": "", "model": "sonnet", "effort": "medium" }
+  ],
+  "evaluator": { "model": "opus", "effort": "medium" },
+  "external_reviewers": []
+}

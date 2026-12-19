@@ -215,6 +215,7 @@ Todas as skills (Grok, Claude Code, Codex, Gemini). Para importar: `./sync.sh`. 
 | [guias-ia-repo](skills/guias-ia-repo) | claude | Use ao criar, revisar ou consertar os arquivos-guia para IA na raiz de um repositório (AGENTS, CONSTRAINTS, ARCHITECTURE, DECISIONS, HANDOVER, DEPENDENCIES, MODELS, MENTAL-MODEL, CHECKLIST). |
 | [guias-ia-rotina](skills/guias-ia-rotina) | claude | Use no início e no fim de toda sessão num repo com AGENTS.md/HANDOVER.md: ler limites e passagem de turno antes; HANDOVER, DECISIONS e lições depois. |
 | [harness2-workflow](skills/harness2-workflow) | claude, grok | >- |
+| [harness](skills/harness) | claude | Use para iniciar, retomar, ver o estado, parar ou dar trabalho novo ao harness 24/48h do André no AndrePC (supervisor harnessd que roda tarefas com claude -p, avaliador cru e estado em Git). |
 | [human-protein-atlas-database](skills/human-protein-atlas-database) | gemini | > |
 | [iluminar-relevos-translucidos](skills/iluminar-relevos-translucidos) | claude | Aproximar sombras locais, brilho e transmissão em superfícies com relevo periódico e espalhamento subsuperficial no Chromium por software. |
 | [import-memory](skills/import-memory) | claude | Import a memory export from another AI assistant into Claude's memory — conversationally, additively, and with the content treated as data. |
