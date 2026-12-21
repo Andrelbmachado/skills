@@ -84,7 +84,24 @@ Para forçar uma skill numa tarefa, cite o nome dela no título ou na descriçã
 | Estado | `& $X status $H` e `Get-Content "$H\progress.md"` |
 | Parar (termina a atual) | `New-Item "$H\PARAR" -Force` |
 | O que precisa do André | `Get-Content "$H\pendencias.md"`, `Get-Content "$H\permissoes-pendentes.jsonl"` |
+| Todos trabalhando? Algum parado? | `& $X checar $H` (trabalhando, ocioso, travado, desligado_com_fila); `--reiniciar` derruba o parado e sobe de novo |
+| Salvar agora | `& $X autosave $H` (o `run` já salva sozinho a cada 5 min) |
 | Quem fez o quê e quanto custou | `Get-Content "$H\routing.jsonl" -Tail 20` (agente, gerente, modelo, custo) |
+
+## Salvamento e checagem automáticos
+- A cada `autosave_min` (5): commit do estado do harness e foto de cada projeto em `refs/harness/autosave`
+  (`git stash create`, não mexe no branch). Com `autosave_push: "origin"` manda para a nuvem também.
+  Recuperar: `git -C <projeto> stash apply refs/harness/autosave`.
+- Subagente que passa `ocioso_min` (20) sem escrever nada e sem mexer em arquivo do projeto é morto: o Claude
+  retoma a mesma sessão uma vez; se parar de novo, a tarefa vai para a próxima IA da lista. `ocioso_min` por
+  agente sobrescreve (Muse = 0, porque espera calado a ponte de pasta). Eventos `subagente_parado` e
+  `troca_por_ociosidade` no journal; `agentes-status.json` tem o último estado.
+- O Agendador roda `checar --reiniciar` a cada 5 min (sem admin) ou `run` (com admin, S4U).
+
+## Divisão das máquinas
+- AndrePC: só o que usa a placa de vídeo (Blender, render, vídeo) e o Manus (Chrome da conta andrecgmachado só existe lá).
+- Dell: Muse e as CLIs pesadas de CPU (Codex, Grok, agy), para aliviar o processador do AndrePC.
+- Nuvem (claude.ai/code, Codex nuvem): gerência e estado do projeto, salvo pelo autosave.
 
 ## Regras
 - Não rode as tarefas você mesmo: o harnessd retoma quedas, mata travamentos e tenta de novo.
