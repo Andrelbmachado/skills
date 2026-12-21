@@ -5,6 +5,8 @@ description: "Use para iniciar, retomar, ver o estado, parar ou dar trabalho nov
 
 # Harness multi-IA
 
+É o motor da skill `orquestrador` (ponto de entrada de qualquer projeto). Chamado direto, serve para operar o harness.
+
 Um gerente planeja e distribui; as outras IAs são subagentes. Tudo roda no AndrePC com as assinaturas já
 logadas (nada de API paga, exceto o crédito de API que já existe no Codex). Nunca salve nada no Mac.
 
@@ -85,6 +87,7 @@ Para forçar uma skill numa tarefa, cite o nome dela no título ou na descriçã
 | Parar (termina a atual) | `New-Item "$H\PARAR" -Force` |
 | O que precisa do André | `Get-Content "$H\pendencias.md"`, `Get-Content "$H\permissoes-pendentes.jsonl"` |
 | Todos trabalhando? Algum parado? | `& $X checar $H` (trabalhando, ocioso, travado, desligado_com_fila); `--reiniciar` derruba o parado e sobe de novo |
+| Aprender com o histórico (RSI) | `& $X aprender $H --aplicar` (reordena capacidades pela taxa de aprovação; grava aprendizados.md) |
 | Salvar agora | `& $X autosave $H` (o `run` já salva sozinho a cada 5 min) |
 | Quem fez o quê e quanto custou | `Get-Content "$H\routing.jsonl" -Tail 20` (agente, gerente, modelo, custo) |
 
