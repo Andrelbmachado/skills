@@ -36,7 +36,7 @@ $H = "$env:USERPROFILE\harness"; $X = "$H\bin\harnessd.exe"   # AndrePC (Dell: C
 | Roles | Cada tarefa passa por planejador (gerente), executor (IA escolhida), revisor (outra família, regra "quem faz nunca revisa") e avaliador cru (sessão nova, só leitura). |
 | Sub-agent | Executor filho com contexto mínimo e uma função só, que devolve só o resultado. É um por função: código, imagem, vídeo, 3D, pesquisa, revisão. |
 | Spawn | O harness abre a CLI da IA sob demanda (`claude -p`, `codex exec`, `grok`, `agy`) e a mata no fim. |
-| Swarm | Tarefas sem dependência entre si rodam em paralelo, cada uma em uma IA ou máquina diferente: AndrePC (GPU) e Dell (CPU). |
+| Swarm | Cada `harnessd` roda uma tarefa por vez. Para paralelo, rode um harness em cada máquina (AndrePC para GPU, Dell para CPU) e delegue tarefas independentes pelo `agentbridge`. |
 | Work tree | Executores paralelos no mesmo repositório usam `git worktree add ../<proj>-<tarefa>`, um por subagente, e mesclam no fim. |
 | Model routing | `capacidades` no `harness.json`. O barato vai primeiro (custo 0: Gemini app, Manus, Muse); o forte fica para o difícil. Quando a cota acaba, a IA vai para `esgotados.json` e a próxima assume. |
 | Token efficiency | Contexto mínimo por subagente, instrução colada uma vez, perguntas de rotina sem gastar IA paga, `tokmeter` para medir. |
