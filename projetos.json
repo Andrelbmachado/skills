@@ -81,10 +81,11 @@
       "o_que_e": "Mensageiro P2P cifrado para iOS e macOS, com Discovery Server em Go",
       "capacidades": [
         "mensagem",
-        "chat"
+        "chat",
+        "dispositivos"
       ],
       "onde": "MacBook/iPhone; servidor de descoberta em qualquer máquina",
-      "como": "apps/macos; servers/discovery",
+      "como": "CLI `openchat` (saída JSON) e servidor MCP `openchat mcp` (openchat_send, openchat_wait...); skill openchat em skills/openchat/SKILL.md do repo OpenChat (PR 15)",
       "url": "https://github.com/Andrelbmachado/OpenChat"
     },
     {

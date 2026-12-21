@@ -61,7 +61,7 @@ Lista completa com repositório e máquina: `projetos.json` no repo Harness e `P
 | Ultra Web | animação e visualização 3D no navegador | Dell G3 `C:\ultraweb-bd` |
 | UltraView | ver modelos 3D/CAD rápido (`ultraview arquivo`) | MacBook |
 | Plant ID | identificar plantas por foto | iPhone |
-| OpenChat | conversar com pessoas e dispositivos (P2P cifrado) | Mac/iPhone |
+| OpenChat | conversar com pessoas e dispositivos (P2P cifrado): CLI `openchat` (JSON) e MCP `openchat mcp` (`openchat_send`, `openchat_wait`); skill `openchat` | Mac/iPhone |
 | Remote Control | chegar nas outras máquinas: skill `remote-control` (NDeskCraft, SSH) | todas |
 
 ## Jarvis como orquestrador
