@@ -220,6 +220,7 @@ Onde está cada projeto (Harness, Jarvis, Ultra Blender, Ultra Web, UltraView, P
 | [harness2-workflow](skills/harness2-workflow) | claude, grok | >- |
 | [harness](skills/harness) | claude | Harness multi-IA: gerente trocável (Claude, Codex, Grok, Gemini, Manus, Muse), projetos do André e todas as skills. |
 | [orquestrador](skills/orquestrador) | claude, codex | Ponto de entrada de qualquer projeto: orquestra IAs, subagentes, máquinas e Remote Control pelo harness, com RSI (aprende com o histórico). |
+| [diagram](skills/diagram) | claude | Painel ao vivo de agentes e subagentes em nodes (diagramd, código no repo Harness, pasta diagram). |
 | [human-protein-atlas-database](skills/human-protein-atlas-database) | gemini | > |
 | [iluminar-relevos-translucidos](skills/iluminar-relevos-translucidos) | claude | Aproximar sombras locais, brilho e transmissão em superfícies com relevo periódico e espalhamento subsuperficial no Chromium por software. |
 | [import-memory](skills/import-memory) | claude | Import a memory export from another AI assistant into Claude's memory — conversationally, additively, and with the content treated as data. |
