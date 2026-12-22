@@ -1,0 +1,114 @@
+{
+  "atualizado": "2026-12-21",
+  "projetos": [
+    {
+      "nome": "harness",
+      "repo": "Andrelbmachado/Harness",
+      "o_que_e": "Orquestrador multi-IA 24/48h (harnessd em Rust, skill harness)",
+      "capacidades": [
+        "orquestracao"
+      ],
+      "onde": "AndrePC: %USERPROFILE%\\harness",
+      "como": "skill harness; harnessd gerente|add|run|status",
+      "url": "https://github.com/Andrelbmachado/Harness"
+    },
+    {
+      "nome": "jarvis",
+      "repo": "Andrelbmachado/Jarvis",
+      "o_que_e": "Assistente que controla o Mac por voz ou texto; orquestrador de voz que manda trabalho ao harness",
+      "capacidades": [
+        "voz",
+        "mac",
+        "orquestracao"
+      ],
+      "onde": "MacBook (app Jarvis.app + jarvisd)",
+      "como": "Fala com o Jarvis; ele repassa ao harness no AndrePC pela skill remote-control (harnessd add)",
+      "url": "https://github.com/Andrelbmachado/Jarvis"
+    },
+    {
+      "nome": "ultra-blender",
+      "repo": "Andrelbmachado/Ultra-Blender",
+      "o_que_e": "Suíte de extensões do Blender: render realista, CAD, simulação, humanos; geração de imagem, vídeo e 3D",
+      "capacidades": [
+        "3d",
+        "render",
+        "video",
+        "imagem"
+      ],
+      "onde": "AndrePC (GPU; trava C:\\GPU\\EM_USO.txt)",
+      "como": "skills ub-comece-aqui, ub-gerente, modelador-ultra-blender; blender -b --python",
+      "url": "https://github.com/Andrelbmachado/Ultra-Blender"
+    },
+    {
+      "nome": "ultraweb",
+      "repo": "Andrelbmachado/UltraWeb",
+      "o_que_e": "Motor web para animações e visualização 3D no navegador (refaz os demo files do Blender em código web)",
+      "capacidades": [
+        "web",
+        "animacao",
+        "3d"
+      ],
+      "onde": "Dell G3: C:\\ultraweb-bd (branch bd-dell)",
+      "como": "bd/build.py; abrir bd/index.html no navegador",
+      "url": "https://github.com/Andrelbmachado/UltraWeb"
+    },
+    {
+      "nome": "ultraview",
+      "repo": "Andrelbmachado/UltraView",
+      "o_que_e": "Prévias Quick Look no macOS para 3D, CAD, eletrônica, GIS, vídeo e código; CLI ultraview",
+      "capacidades": [
+        "3d",
+        "visualizar"
+      ],
+      "onde": "MacBook (macOS 15+, só leitura de arquivos)",
+      "como": "ultraview arquivo.step|.glb|.blend",
+      "url": "https://github.com/Andrelbmachado/UltraView"
+    },
+    {
+      "nome": "plantid",
+      "repo": "Andrelbmachado/PlantID",
+      "o_que_e": "App iOS que identifica plantas por foto (Pl@ntNet + GBIF + IA)",
+      "capacidades": [
+        "planta"
+      ],
+      "onde": "iPhone (Xcode no Mac)",
+      "como": "App PlantID; ou API Pl@ntNet v2 com a chave do app",
+      "url": "https://github.com/Andrelbmachado/PlantID"
+    },
+    {
+      "nome": "openchat",
+      "repo": "Andrelbmachado/OpenChat",
+      "o_que_e": "Mensageiro P2P cifrado para iOS e macOS, com Discovery Server em Go",
+      "capacidades": [
+        "mensagem",
+        "chat",
+        "dispositivos"
+      ],
+      "onde": "MacBook/iPhone; servidor de descoberta em qualquer máquina",
+      "como": "CLI `openchat` (saída JSON) e servidor MCP `openchat mcp` (openchat_send, openchat_wait...); skill openchat em skills/openchat/SKILL.md do repo OpenChat (PR 15)",
+      "url": "https://github.com/Andrelbmachado/OpenChat"
+    },
+    {
+      "nome": "ndeskcraft",
+      "repo": "Andrelbmachado/NDeskCraft",
+      "o_que_e": "Remote Control: liga AndrePC, Dell, Mac e iPhone (LAN, TLS, MCP)",
+      "capacidades": [
+        "remoto"
+      ],
+      "onde": "todas as máquinas",
+      "como": "skills remote-control e ndeskcraft-remote-control; MCP ndeskcraft",
+      "url": "https://github.com/Andrelbmachado/NDeskCraft"
+    },
+    {
+      "nome": "skills",
+      "repo": "Andrelbmachado/skills",
+      "o_que_e": "Todas as skills (Claude, Codex, Gemini, Grok); sync.sh importa em cada CLI",
+      "capacidades": [
+        "skills"
+      ],
+      "onde": "qualquer máquina: ~/skills-repo",
+      "como": "gh repo clone Andrelbmachado/skills ~/skills-repo; ~/skills-repo/sync.sh",
+      "url": "https://github.com/Andrelbmachado/skills"
+    }
+  ]
+}
