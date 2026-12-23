@@ -58,6 +58,7 @@ Lista completa com repositório e máquina: `projetos.json` no repo Harness e `P
 
 | Projeto | Para quê | Onde |
 |---|---|---|
+| Base de conhecimento | achar técnica, documentação, estilo, skill e imagem de referência antes de criar (seção 6 da skill `orquestrador`) | AndrePC: `$H\bin\ubrag.exe`, `$H\bin\acervo.exe` |
 | Jarvis | voz/texto no Mac; orquestrador que manda trabalho para o harness | MacBook |
 | Ultra Blender | 3D, render, foto e vídeo (skills `ub-*`, `modelador-ultra-blender`) | AndrePC (GPU, trava `C:\GPU\EM_USO.txt`) |
 | Ultra Web | animação e visualização 3D no navegador | Dell G3 `C:\ultraweb-bd` |

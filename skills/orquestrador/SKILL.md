@@ -18,15 +18,17 @@ $H = "$env:USERPROFILE\harness"; $X = "$H\bin\harnessd.exe"   # AndrePC (Dell: C
 
 ## 1. Ao ser chamado
 1. Leia a memória do projeto e `$H\aprendizados.md`, que guarda o que a última execução aprendeu.
-2. Ache o projeto em `projetos.json`: Jarvis, Ultra Blender, Ultra Web, UltraView, Plant ID, OpenChat,
+2. Consulte a base de conhecimento do André (seção 6) sobre o assunto do pedido e passe aos subagentes só os
+   `repo:arquivo:linhas` que servem, não os textos inteiros.
+3. Ache o projeto em `projetos.json`: Jarvis, Ultra Blender, Ultra Web, UltraView, Plant ID, OpenChat,
    NDeskCraft. Projeto novo entra em `projects` do `harness.json`.
-3. Escolha a gerente com `& $X gerente $H [claude|codex|grok|gemini|manus|muse]`. Por padrão é quem o André
+4. Escolha a gerente com `& $X gerente $H [claude|codex|grok|gemini|manus|muse]`. Por padrão é quem o André
    pediu, senão a primeira com cota.
-4. Grave a instrução do André palavra por palavra em `$H\instrucoes\` e use
+5. Grave a instrução do André palavra por palavra em `$H\instrucoes\` e use
    `& $X add $H --instrucao-stdin --projeto P --titulo T --tipo planejar`. A gerente quebra o pedido em tarefas.
-5. Antes de executar, defina os **evals**: critério numérico e o comando que prova cada tarefa (o `gate`).
+6. Antes de executar, defina os **evals**: critério numérico e o comando que prova cada tarefa (o `gate`).
    Exemplos: "teste X passa", "render de 1920x1080 sai em menos de 60 s", "nota do avaliador ≥ 8".
-6. Inicie com `Start-ScheduledTask Harness` ou `& $X run $H`. Acompanhe com `& $X checar $H` e
+7. Inicie com `Start-ScheduledTask Harness` ou `& $X run $H`. Acompanhe com `& $X checar $H` e
    `progress.md`. Só chame o André pelo que estiver em `pendencias.md`.
 
 ## 2. Vocabulário: o que cada conceito é aqui
@@ -83,3 +85,17 @@ Rode isto ao fim de cada projeto ou lote de tarefas:
 | Salvar agora | `& $X autosave $H` |
 | Aprender | `& $X aprender $H --aplicar` |
 | Parar | `New-Item "$H\PARAR" -Force` |
+
+## 6. Base de conhecimento (consultar antes de criar)
+Busca local no AndrePC, sem API e sem gastar cota: `$H\bin\ubrag.exe` (texto) e `$H\bin\acervo.exe` (imagem).
+| Preciso de | Comando |
+|---|---|
+| técnica, código, documentação, estilo de design, skill | `ubrag <pergunta> -n 10` ou a ferramenta MCP `rag_buscar` |
+| abrir o trecho achado | `ubrag ler <repo> <arquivo> <linha inicial> <linha final>` |
+| imagem de referência por descrição | `acervo buscar "cartaz art déco dourado" --json` |
+| imagens parecidas com uma foto | `acervo parecida C:\foto.jpg --json` |
+
+- **Complete a pergunta com os termos técnicos em inglês.** A documentação e o Design Master estão em inglês. Em 18
+  perguntas de teste, o lugar certo apareceu entre os 5 primeiros em 39% com a pergunta crua e em 94% com ela completada.
+- Repositório novo entra em `conhecimento/repos.txt`; pasta de imagens, com `acervo pasta <nome> <caminho>`.
+- Só entra o que está commitado. Linha com senha ou chave é trocada por um aviso.
