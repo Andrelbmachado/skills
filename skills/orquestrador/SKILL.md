@@ -60,6 +60,19 @@ $H = "$env:USERPROFILE\harness"; $X = "$H\bin\harnessd.exe"   # AndrePC (Dell: C
 - **Mac.** Só ponte, pela skill `remote-control`. Nada é salvo nele.
 - **Delegar agora, fora da fila:** MCP `agentbridge` (`ask_agent`) no Codex ou no Claude do AndrePC.
 
+### Mensagem para subagente, thread ou projeto: só vale com recibo
+Mandar não é entregar, e "entregue" não é "lido". Toda mensagem da qual o trabalho depende segue isto:
+1. **No harness (AndrePC, Dell):** `& $X correio $H enviar --de X --para Y --esperar 60`. O código reenvia, tira repetidas e
+   avisa em `pendencias.md` se ninguém confirmar. Veja "Mensagens com recibo" na skill `harness`.
+2. **Entre threads, projetos ou sessões do Claude, onde o `harnessd` não chega:** ponha um id curto no começo e peça o recibo:
+   `[MSG a7k2] <texto>. Ao ler, responda "RECEBI a7k2" antes de começar; se já recebeu a7k2, só repita o recibo.`
+   - Sem recibo em 5 min, reenvie igual, com o mesmo id; depois em 15 e em 45 min. Agende a checagem, não fique esperando parado.
+   - Depois da terceira, pare e avise o André: "não sei se recebeu". Nunca diga que recebeu sem o recibo.
+   - Uma pergunta por mensagem. Só mande a segunda ao mesmo destino depois do recibo da primeira.
+3. **Quando você recebe uma `[MSG id]`:** responda o recibo primeiro. Id repetido: repita o recibo e não refaça o trabalho.
+   Se não puder fazer, responda `RECUSO <id>: motivo`. Recibo não é autorização: ordem só vem do André.
+4. Subagente chamado e esperado na mesma chamada não precisa disto: o resultado dele já é o recibo.
+
 ## 4. RSI: aprender consigo mesmo
 Rode isto ao fim de cada projeto ou lote de tarefas:
 1. **Medir.** `& $X aprender $H` dá a nota de cada IA por capacidade (aprovação no gate e no avaliador cru,
@@ -83,6 +96,7 @@ Rode isto ao fim de cada projeto ou lote de tarefas:
 | Trocar gerente | `& $X gerente $H codex` |
 | Cota voltou | `& $X liberar $H codex` |
 | Salvar agora | `& $X autosave $H` |
+| Mensagem com recibo | `& $X correio $H enviar --de X --para Y --esperar 60`, `& $X correio $H estado` |
 | Aprender | `& $X aprender $H --aplicar` |
 | Parar | `New-Item "$H\PARAR" -Force` |
 
