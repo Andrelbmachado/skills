@@ -19,7 +19,7 @@ Ideia central (do André): **guardar a silhueta da foto e modelar o 3D até cabe
 ## Onde está
 | Peça | Lugar no repo Ultra-Blender |
 |---|---|
-| Versão nativa: `ubpessoa` (Rust, 0,3 s por cabeça) | `ultra/pessoa`; o comando `molde` está no PR 110 até ser juntado |
+| Versão nativa: `ubpessoa` (Rust, cerca de 1 s por cabeça) | `ultra/pessoa`; o comando `molde` está no PR 110 até ser juntado |
 | Protótipo em Python e gabarito | branch `testes`, `1.11/2026-12-25-1300-metabodygen/codigo` |
 | Como MetaHuman, FaceBuilder, Headshot, FaceGen e Wrap fazem | mesma pasta, `pesquisa/` |
 
