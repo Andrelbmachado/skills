@@ -8,6 +8,8 @@ Skill que chama outras skills. Antes de agir, classifique a tarefa e invoque as 
 
 **Sempre, em toda tarefa num repo:** `guias-ia-rotina` no início (AGENTS → CONSTRAINTS → topo do HANDOVER) e no fim (HANDOVER, DECISIONS, lições). Repo sem `AGENTS.md`: `guias-ia-repo` primeiro. Com gerente Opus + operários Sonnet, só o gerente lê o pacote inteiro e escreve HANDOVER/DECISIONS; cada brief leva as linhas do CONSTRAINTS que valem para aquela parte.
 
+**Sempre, em todo projeto:** `troca-de-conhecimento` no início (caixa de entrada do projeto; sem ficha, criar) e a cada etapa terminada (entregar aos outros projetos o que foi provado).
+
 | Tarefa | Skills, em ordem |
 |---|---|
 | Recriar ou reparar cena/demo com o Opus | metodo-astra-para-opus → recriar-cena-por-item → (técnica do tipo de item, abaixo) |
