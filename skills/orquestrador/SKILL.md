@@ -30,6 +30,8 @@ $H = "$env:USERPROFILE\harness"; $X = "$H\bin\harnessd.exe"   # AndrePC (Dell: C
    Exemplos: "teste X passa", "render de 1920x1080 sai em menos de 60 s", "nota do avaliador ≥ 8".
 7. Inicie com `Start-ScheduledTask Harness` ou `& $X run $H`. Acompanhe com `& $X checar $H` e
    `progress.md`. Só chame o André pelo que estiver em `pendencias.md`.
+8. **Troca de conhecimento (obrigatória, projeto novo ou antigo):** use a skill `troca-de-conhecimento` antes do passo 5
+   (ler a caixa de entrada; projeto fora da lista ganha ficha) e de novo a cada etapa terminada (entregar aos outros o que foi provado).
 
 ## 2. Vocabulário: o que cada conceito é aqui
 | Conceito | Como o harness faz |

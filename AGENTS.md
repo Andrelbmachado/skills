@@ -14,3 +14,6 @@ Use a skill `local-agent-hierarchy` quando o usuário pedir coordenação hierá
 Meça tokens e tempo de TODA etapa de todo projeto/vídeo. Rode `claude -p --output-format json` (usage + duration + total_cost_usd) e `codex exec --json` (eventos token_count). Ao fim de cada execução, registre uma linha em `~/metrics/metrics.csv` com:
 `~/skills-repo/scripts/log-metrics.sh <projeto> <etapa> <agente> <modelo> <input_tokens> <output_tokens> <cost_usd|""> <start_iso> <end_iso>`
 Colunas: date,project,task/step,agent,model,input_tokens,output_tokens,total_tokens,cost_usd_if_reported,start,end,duration_s. Retroativo de sessão Claude: `scripts/metrics-from-claude-session.py <session.jsonl> <projeto> <etapa>`. Resumo: `scripts/metrics-summary.sh [projeto]`. Inclua a tabela por etapa e o total no relatório final.
+
+## Troca de conhecimento (obrigatória)
+Use a skill `troca-de-conhecimento` ao iniciar o trabalho e ao terminar cada etapa, em qualquer projeto do André. Projeto deste repo na lista: `skills`.
