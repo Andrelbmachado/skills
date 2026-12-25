@@ -30,7 +30,7 @@ Se o `molde` já estiver no branch `ultra`, use só a versão nativa.
 |---|---|---|
 | só o formato do rosto | frente | 2, 4, 5, 7 |
 | cabeça completa | frente e perfil; dois 45 graus ajudam | 2 a 7 |
-| corpo inteiro (ainda sem prova, em 25/12/2026) | corpo de frente e de perfil, braços afastados 30 graus, roupa justa | 2 a 7, com o molde também no corpo |
+| corpo inteiro (passou no teste sintético; falta foto real, 25/12/2026) | corpo de frente e de perfil, braços afastados 30 graus, roupa justa | 2 a 7, com o molde também no corpo |
 
 Com uma foto só de frente, o perfil (nariz, queixo, nuca) é estimado. Diga isso ao entregar.
 
@@ -69,15 +69,18 @@ ubpessoa malha pessoa.toml saida.obj --molde camada.npy
 Some 6 mm e tire 6 mm da largura do nariz; faça o mesmo com 8 mm na boca, por cima do molde. O delta tem de ser o mesmo com e sem molde, mandíbula e pescoço não mexem, e o nariz não mexe quando se muda a boca.
 
 ## 6. Cabelo e pele
-- Linha do cabelo: a borda da máscara levada para o couro cabeludo.
+- Linha do cabelo: a borda da máscara levada para o couro cabeludo e descida uns 5 mm. A raiz é rala, e a cor só vira cabelo acima da linha real; sem isso a testa sai alta.
+- Se as ondas do cabelo entram depois do molde, confira o contorno outra vez depois delas.
 - Volume: esticar as mechas até o contorno externo do cabelo na foto. Limite 1,25 a 1,5; acima disso fica espetado.
 - Fio solto (penugem): cortar logo depois do contorno, senão vira halo.
 - Barba: densidade lida da foto, vértice por vértice, usando o menor valor entre os dois lados do rosto. Sombra escurece um lado só; barba escurece os dois.
 - Pele: projetar a foto na textura e igualar o tom só em baixa frequência, medindo no mesmo quadro da foto.
+- Lado do nariz escondido da câmera: copiar o lado iluminado, espelhado. O preenchimento automático deixa um contorno que parece sombra pintada.
+- Testa: tirar as manchas de tamanho médio e o fio de cabelo gravado na textura, mantendo o tom largo.
 - Olho e cabelo: medir a cor na foto e no render, no mesmo lugar, e corrigir pela razão. Olho azul ou verde precisa disso, senão sai castanho-claro.
 - Faça uma passada, meça, corrija e faça a segunda. Não ajuste cor no olho.
 
-Protótipo em Python, na ordem: `forma1.sh p` (monta, silhueta, molde, linha do cabelo) > `le_barba.py p` > `doze.sh p` (retrato) > `iguala_cor.py p` e `iguala.py p` > `doze.sh p` de novo.
+Protótipo em Python, na ordem: `forma1.sh p` (monta, silhueta, molde, linha do cabelo) > `le_barba.py p` > `doze.sh p` (retrato) > `iguala_cor.py p`, `iguala.py p`, `nariz.py p` e `testa.py p` > `doze.sh p` de novo.
 
 ## 7. Aceitar
 Renderize com a câmera da foto e monte: foto | antes | depois.
