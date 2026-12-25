@@ -76,13 +76,15 @@ Some 6 mm e tire 6 mm da largura do nariz; faça o mesmo com 8 mm na boca, por c
 - Fio solto (penugem): cortar logo depois do contorno, senão vira halo.
 - Barba: tire os fios com raiz virada para baixo do queixo. A câmera não vê a pele deles, e a sombra vira uma faixa preta no contorno.
 - Barba: densidade lida da foto, vértice por vértice, usando o menor valor entre os dois lados do rosto. Sombra escurece um lado só; barba escurece os dois.
+- Luz antes da cor: renderize um grupo de luz por vez, pequeno e linear, e ache os pesos por mínimos quadrados contra a pele da foto (`luz_foto.py`). Depois, o que sobra em baixa frequência é cor da pele (`resid.py`). Na M4 e no H4 a claridade de todas as regiões do rosto ficou entre 91% e 111% da foto. Com luz fixa, o lado errado do rosto ficava até 2,5 vezes mais claro.
+- Fio da linha do cabelo preso: nasce fino e sai deitado para o lado. Em pé e paralelo parece escova (`beira2.py`).
 - Pele: projetar a foto na textura e igualar o tom só em baixa frequência, medindo no mesmo quadro da foto.
 - Sobrancelha cortada ou borrada de um lado: veja a textura crua antes do preenchimento. Se a foto tem a ponta inteira, devolva o pedaço da crua, com o tom largo do lado claro (`cauda.py`).
 - Lado do nariz escondido da câmera: copiar o lado iluminado, espelhado. O preenchimento automático deixa um contorno que parece sombra pintada.
 - Têmpora na sombra tem cor de cabelo. Num rosto de frente, a borda de dentro do cabelo é quase igual dos dois lados; use o lado limpo como limite (sem isso cai uma mecha falsa no olho).
 - Rabo de cavalo ao lado do pescoço engorda a silhueta: vale o lado limpo do pescoço.
 - Pescoço e colo lisos: projetar a pele da própria foto pela câmera, como ganho sobre a cor do corpo (`pescoco.py`, `pescoco_b.py`). A sombra da foto vem junto, então serve para luz parecida com a dela.
-- Cabelo borrado quase sempre é imagem pequena com poucas amostras. Confira um recorte grande antes de mexer no fio. Depois, junte mais as mechas e dê um tom a cada fio (`tom_fio.py`).
+- Cabelo borrado quase sempre é imagem pequena com poucas amostras. A limpeza de ruído também apaga fio escuro: compare um recorte sem ela, com 300 amostras ou mais, antes de mexer no fio. Depois, junte mais as mechas e dê um tom a cada fio (`tom_fio.py`).
 - Testa: tirar as manchas de tamanho médio e o fio de cabelo gravado na textura, mantendo o tom largo.
 - Olho e cabelo: medir a cor na foto e no render, no mesmo lugar, e corrigir pela razão. Olho azul ou verde precisa disso, senão sai castanho-claro.
 - Faça uma passada, meça, corrija e faça a segunda. Não ajuste cor no olho.
@@ -90,7 +92,7 @@ Some 6 mm e tire 6 mm da largura do nariz; faça o mesmo com 8 mm na boca, por c
 Protótipo em Python, na ordem: `forma1.sh p` (monta, silhueta, molde, linha do cabelo) > `le_barba.py p` > `doze.sh p` (retrato) > `iguala_cor.py p`, `iguala.py p`, `nariz.py p` e `testa.py p` > `doze.sh p` de novo.
 
 ## 7. Aceitar
-Renderize com a câmera da foto e monte: foto | antes | depois.
+Renderize com a câmera da foto e monte: foto | antes | depois. Antes de pagar avaliador, rode `mede_mapa.py` (repo UltraWeb, `troca/humano/kit`): diz, por região, quanto detalhe da foto sobrou e se a luz bate.
 
 | Critério | Limite |
 |---|---|
