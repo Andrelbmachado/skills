@@ -61,6 +61,7 @@ ubpessoa malha pessoa.toml saida.obj --molde camada.npy
 - Ordem: passo grosso (ombro, largura do pescoço, membros) e depois o fino. Um passo só torce ombro e braço.
 - **Presos**: olhos, nariz e boca. O contorno não pode puxá-los.
 - **Alvo por dentro**: queixo e mandíbula, que de frente ficam na frente do pescoço, seguem a cabeça medida.
+- **Linha da mandíbula**: a silhueta de fora não vê essa borda, e a cabeça medida pode estar 1 a 3 mm para dentro da foto. Ache a borda na foto (maior mudança de cor ao longo da normal, com programação dinâmica para a linha sair contínua) e na malha (salto de profundidade entre queixo e pescoço), e leve uma até a outra (`jaw.py`). Se a malha pegar o contorno do pescoço no lugar do queixo, o salto de profundidade resolve.
 - **Fora do contorno**: cabelo. A silhueta do cabelo molda o cabelo, não o crânio.
 - Campo suave no espaço, para pele, olhos e dentes andarem juntos.
 - Orelha com peso baixo, senão fica pontuda.
@@ -73,6 +74,7 @@ Some 6 mm e tire 6 mm da largura do nariz; faça o mesmo com 8 mm na boca, por c
 - Se as ondas do cabelo entram depois do molde, confira o contorno outra vez depois delas.
 - Volume: esticar as mechas até o contorno externo do cabelo na foto. Limite 1,25 a 1,5; acima disso fica espetado.
 - Fio solto (penugem): cortar logo depois do contorno, senão vira halo.
+- Barba: tire os fios com raiz virada para baixo do queixo. A câmera não vê a pele deles, e a sombra vira uma faixa preta no contorno.
 - Barba: densidade lida da foto, vértice por vértice, usando o menor valor entre os dois lados do rosto. Sombra escurece um lado só; barba escurece os dois.
 - Pele: projetar a foto na textura e igualar o tom só em baixa frequência, medindo no mesmo quadro da foto.
 - Lado do nariz escondido da câmera: copiar o lado iluminado, espelhado. O preenchimento automático deixa um contorno que parece sombra pintada.
@@ -92,7 +94,7 @@ Renderize com a câmera da foto e monte: foto | antes | depois.
 | Critério | Limite |
 |---|---|
 | contorno do rosto e do pescoço | média até 1 mm, p95 até 2,5 mm |
-| queixo e mandíbula contra a cabeça medida | média até 0,3 mm |
+| linha do queixo e da mandíbula contra a foto (não contra a cabeça medida) | média até 0,6 mm |
 | presos | até 0,1 mm |
 | nota cega contra a versão anterior | vence nas duas ordens, nenhuma nota abaixo de 7 |
 
