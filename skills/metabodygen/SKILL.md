@@ -61,7 +61,7 @@ ubpessoa malha pessoa.toml saida.obj --molde camada.npy
 - Ordem: passo grosso (ombro, largura do pescoço, membros) e depois o fino. Um passo só torce ombro e braço.
 - **Presos**: olhos, nariz e boca. O contorno não pode puxá-los.
 - **Alvo por dentro**: queixo e mandíbula, que de frente ficam na frente do pescoço, seguem a cabeça medida.
-- **Linha da mandíbula**: a silhueta de fora não vê essa borda, e a cabeça medida pode estar 1 a 3 mm para dentro da foto. Ache a borda na foto (maior mudança de cor ao longo da normal, com programação dinâmica para a linha sair contínua) e na malha (salto de profundidade entre queixo e pescoço), e leve uma até a outra (`jaw.py`). Se a malha pegar o contorno do pescoço no lugar do queixo, o salto de profundidade resolve.
+- **Linha da mandíbula**: a silhueta de fora não vê essa borda, e a cabeça medida pode estar até 2 mm para dentro da foto. Ache a borda na foto (maior mudança de cor ao longo da normal, com programação dinâmica para a linha sair contínua) e na malha (o MAIOR degrau de profundidade entre queixo e pescoço; parar no primeiro salto deixa a linha 0,7 mm para dentro, porque o queixo é redondo), e leve uma até a outra (`jaw.py`). Se a malha pegar o contorno do pescoço no lugar do queixo, o salto de profundidade resolve.
 - **Fora do contorno**: cabelo. A silhueta do cabelo molda o cabelo, não o crânio.
 - Campo suave no espaço, para pele, olhos e dentes andarem juntos.
 - Orelha com peso baixo, senão fica pontuda.
