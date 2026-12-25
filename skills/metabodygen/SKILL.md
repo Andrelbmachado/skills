@@ -30,7 +30,7 @@ Se o `molde` já estiver no branch `ultra`, use só a versão nativa.
 |---|---|---|
 | só o formato do rosto | frente | 2, 4, 5, 7 |
 | cabeça completa | frente e perfil; dois 45 graus ajudam | 2 a 7 |
-| corpo inteiro | corpo de frente e de perfil, braços afastados 30 graus, roupa justa | 2 a 7, com o molde também no corpo |
+| corpo inteiro (ainda sem prova, em 25/12/2026) | corpo de frente e de perfil, braços afastados 30 graus, roupa justa | 2 a 7, com o molde também no corpo |
 
 Com uma foto só de frente, o perfil (nariz, queixo, nuca) é estimado. Diga isso ao entregar.
 
