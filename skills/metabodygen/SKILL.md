@@ -77,6 +77,7 @@ Some 6 mm e tire 6 mm da largura do nariz; faça o mesmo com 8 mm na boca, por c
 - Barba: tire os fios com raiz virada para baixo do queixo. A câmera não vê a pele deles, e a sombra vira uma faixa preta no contorno.
 - Barba: densidade lida da foto, vértice por vértice, usando o menor valor entre os dois lados do rosto. Sombra escurece um lado só; barba escurece os dois.
 - Pele: projetar a foto na textura e igualar o tom só em baixa frequência, medindo no mesmo quadro da foto.
+- Sobrancelha cortada ou borrada de um lado: veja a textura crua antes do preenchimento. Se a foto tem a ponta inteira, devolva o pedaço da crua, com o tom largo do lado claro (`cauda.py`).
 - Lado do nariz escondido da câmera: copiar o lado iluminado, espelhado. O preenchimento automático deixa um contorno que parece sombra pintada.
 - Têmpora na sombra tem cor de cabelo. Num rosto de frente, a borda de dentro do cabelo é quase igual dos dois lados; use o lado limpo como limite (sem isso cai uma mecha falsa no olho).
 - Rabo de cavalo ao lado do pescoço engorda a silhueta: vale o lado limpo do pescoço.
