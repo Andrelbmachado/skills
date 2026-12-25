@@ -84,6 +84,9 @@ Some 6 mm e tire 6 mm da largura do nariz; faça o mesmo com 8 mm na boca, por c
 - Têmpora na sombra tem cor de cabelo. Num rosto de frente, a borda de dentro do cabelo é quase igual dos dois lados; use o lado limpo como limite (sem isso cai uma mecha falsa no olho).
 - Rabo de cavalo ao lado do pescoço engorda a silhueta: vale o lado limpo do pescoço.
 - Pescoço e colo lisos: projetar a pele da própria foto pela câmera, como ganho sobre a cor do corpo (`pescoco.py`, `pescoco_b.py`). A sombra da foto vem junto, então serve para luz parecida com a dela.
+- Cor do cabelo depois da luz: renderize só uma janela no alto da cabeça, em laço de 4 ou 5 voltas; o azul acerta o brilho, os outros canais acertam a cor (`cor_cab_g.py`). O erro caiu para menos de 4% em 11 de 12 pessoas. Cabelo cacheado engana a medida, porque o fundo aparece entre os cachos.
+- Só o topo não basta: em homem de cabelo curto os lados saíam de 2 a 6 vezes mais claros que na foto. Meça topo e lado, 13 pontos para dentro do contorno (na borda o fundo vaza e engana), e escureça por altura média do fio (`cor_lado.py`).
+- Fio solto fora do contorno: projete os fios de frente, ache a área cheia e troque o fio que sai de 2 a 5 mm por uma cópia do vizinho bom (`tufo.py`). A área cheia inclui o rosto: preencha entre a primeira e a última coluna, senão metade do cabelo conta como fora.
 - Cabelo borrado quase sempre é imagem pequena com poucas amostras. A limpeza de ruído também apaga fio escuro: compare um recorte sem ela, com 300 amostras ou mais, antes de mexer no fio. Depois, junte mais as mechas e dê um tom a cada fio (`tom_fio.py`).
 - Testa: tirar as manchas de tamanho médio e o fio de cabelo gravado na textura, mantendo o tom largo.
 - Olho e cabelo: medir a cor na foto e no render, no mesmo lugar, e corrigir pela razão. Olho azul ou verde precisa disso, senão sai castanho-claro.
